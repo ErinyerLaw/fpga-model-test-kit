@@ -1,0 +1,45 @@
+FINN и HG-PIPE — быстрый запуск тестов
+
+Передача
+Скопируй папку u250-test-handoff-20261205 целиком, со скрытой .git.
+Из корня комплекта в Linux проверь файлы командой sha256sum -c SHA256SUMS.
+Модели лежат в models/, трассированные DCP в artifacts/, отчёты в reports/.
+
+Установка в Linux
+  python3.10 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -r requirements.txt
+  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+
+Сравнение на одном датасете
+original — исходная модель. adapted без аппаратного адаптера — граф после
+подготовки к синтезу. Сначала используй --limit 10 для пробного запуска.
+Для оценки по полной выборке убери --limit и сохрани оба результата в JSON.
+
+CIFAR-10 test для CNV и ResNet-18, метрики top-1 и top-5
+  python evaluate.py --model cnv --variant original --dataset /data/cifar-10-batches-bin/test_batch.bin --limit 10 --output results/cnv-original.json
+  python evaluate.py --model cnv --variant adapted --dataset /data/cifar-10-batches-bin/test_batch.bin --limit 10 --output results/cnv-adapted.json
+Для ResNet-18 замени cnv на resnet18 в имени модели и выходных файлов.
+
+COCO val2017 для YOLOv8n, метрики mAP@0.50 и mAP@0.50:0.95
+  python evaluate.py --model yolov8n --variant original --dataset /data/coco/val2017 --annotations /data/coco/annotations/instances_val2017.json --limit 10 --output results/yolo-original.json
+Повтори с --variant adapted и выходным файлом results/yolo-adapted.json.
+
+ImageNet val для DeiT-Tiny HG-PIPE, метрики top-1 и top-5
+  python evaluate.py --model deit-tiny --variant adapted --dataset /data/imagenet/hg-inputs.jsonl --runner board_driver:infer --limit 10 --output results/deit.json
+Для запуска нужны квантованные входы HG-PIPE и адаптер board_driver:infer.
+Формат JSONL и входов описан в README.md. Подготовка входов ImageNet ещё нужна.
+
+Проверка результата после синтеза
+• Для симуляции DCP нужен Vivado 2026.1 с лицензией.
+• Для запуска на Alveo U250 нужны Linux, XRT, собранный .xclbin под её
+  оболочку и хост-адаптер. На тестовом ПК Vivado для такого запуска не нужен.
+• Сначала проверь адаптер на контрольном входе.
+  python verify_reference.py --model cnv --runner board_driver:infer
+  Затем добавь --runner board_driver:infer и --variant adapted к evaluate.py.
+• DCP есть для CNV, ResNet-18 и DeiT-Tiny на U250. Образы для платы и адаптеры
+  к ним предстоит собрать. YOLOv8n собирается отдельно под Virtex UltraScale+
+  VU9P (xcvu9p-flga2104-2-i), готового DCP для неё пока нет.
+
+Полные датасеты и аппаратная точность ещё не проверены. Подробности и ссылки
+для загрузки датасетов — в README.md.
