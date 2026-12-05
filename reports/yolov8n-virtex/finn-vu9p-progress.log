@@ -1,0 +1,26 @@
+Starting from the verified folded graph: /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/finn/intermediate_models/fifo_sized_partition.onnx
+Vitis HLS system header flags: -idirafter /usr/include/x86_64-linux-gnu -idirafter /usr/include
+Building dataflow accelerator from /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/finn/intermediate_models/fifo_sized_partition.onnx
+Intermediate outputs will be generated in /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/build
+Final outputs will be generated in /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/finn
+Build log is at /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/finn/build_dataflow.log
+======================================================================
+FINN Build Configuration Check Report
+======================================================================
+Timestamp: 2026-12-05T22:14:43.985647
+Vivado: 2026.1
+----------------------------------------------------------------------
+
+WARNINGS:
+  [!] standalone_thresholds: standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead
+      -> Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation
+
+INFO:
+  [i] vivado_stable: Vivado 2026.1 is used. Recommended versions are 2022.2 and 2024.2, other versions can be used but may have unexpected issues.
+
+SUMMARY: 0 errors, 1 warnings, 1 info
+======================================================================
+Configuration check report saved to: /home/erinyer/amd-nightly/native-runs/20261205-221423-finn-YOLOv8n-Virtex-nf8b7nj0/finn/config_check_report.txt
+Running step: step_verify_model_coverage [1/5]
+Running step: step_generate_estimate_reports [2/5]
+Running step: phase_build_hardware [3/5]

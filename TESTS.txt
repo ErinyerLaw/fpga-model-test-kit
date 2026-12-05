@@ -38,7 +38,7 @@ ImageNet val для DeiT-Tiny HG-PIPE, метрики top-1 и top-5
   python verify_reference.py --model cnv --runner board_driver:infer
   Затем добавь --runner board_driver:infer и --variant adapted к evaluate.py.
 • DCP есть для CNV, ResNet-18 и DeiT-Tiny на U250. Образы для платы и адаптеры
-  к ним предстоит собрать. YOLOv8n собирается отдельно под Virtex UltraScale+
+  к ним предстоит собрать. Цель отдельного прогона YOLOv8n — Virtex UltraScale+
   VU9P (xcvu9p-flga2104-2-i), готового DCP для неё пока нет.
 
 Полные датасеты и аппаратная точность ещё не проверены. Подробности и ссылки
