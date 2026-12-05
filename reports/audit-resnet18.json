@@ -1,0 +1,26 @@
+{
+  "model": "resnet18",
+  "execution": "software-before-hardware.onnx",
+  "scope": "one_saved_vector",
+  "matches": 10,
+  "values": 10,
+  "max_abs_error": 0.0,
+  "passed": true,
+  "original_vs_adapted_synthetic_images": [
+    {
+      "original_top1": 2,
+      "adapted_top1": 2,
+      "max_abs_difference": 0.42252254486083984
+    },
+    {
+      "original_top1": 2,
+      "adapted_top1": 2,
+      "max_abs_difference": 1.0079774856567383
+    },
+    {
+      "original_top1": 2,
+      "adapted_top1": 2,
+      "max_abs_difference": 0.5308809280395508
+    }
+  ]
+}

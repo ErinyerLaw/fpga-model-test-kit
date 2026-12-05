@@ -1,0 +1,14 @@
+﻿file,run_source,kind,sha256
+input/patch-embed-verification.json,20261202-015652-deit-folding-verification-817n8m42/folding-verification.json,copy,34a2e82260d652b03f1b27d6c8fef184d73f0e44321e0d9f3a081150277cf814
+logs/rtl-validation-excerpt.log,20261203-171817-hgpipe-U250-URAM-3tp4ywl5/spinal-whole-network-simulation.log,excerpt,bffcbca730b89d677ce9067be5301e91dce3b2fb30db87ce7cae8972f945e6bc
+logs/stages.jsonl,20261203-171817-hgpipe-U250-URAM-3tp4ywl5/stages.jsonl,copy,77e87b51d51a7fefc549dcd130e675cb93d280a50bf79b29ebfd26718747e268
+logs/vivado-excerpt.log,20261203-171817-hgpipe-U250-URAM-3tp4ywl5/vivado-full-network.log,excerpt,0f546b37a425a44a14a02344821dc0dadf2a81e4b52f14cf39b9d1cc36b3ce36
+results/metrics_routed.tsv,20261203-171817-deit-uram-cgt_yt9p/hg/reports/metrics_routed.tsv,copy,720ef2bfc7f93ae6a58eee8119cb07055191c63d3e0e22d074e9a6395e549b00
+results/metrics_synth.tsv,20261203-171817-deit-uram-cgt_yt9p/hg/reports/metrics_synth.tsv,copy,a9754e25a079f8a40b54213cc068085907d0c9667f7b0a5e16195e9e84d19d54
+results/power_routed.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/power_routed.rpt,copy,61d7c057a9ed3f800e737be4fdf4776a533d0585521288595db8799055fef027
+results/power_synth.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/power_synth.rpt,copy,be07981a2f4c262ec2bd12016afbee0144fc13e4bcb8d243a947c575fb1aa48c
+results/route_status.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/route_status.rpt,copy,182407f18ae754ed3bad5a81aa27431d6f6e570cc7ecd3f4e80d0c0c0ca2d0e7
+results/timing_routed.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/timing_routed.rpt,copy,e5d4dfaabad1e488b8fdaebc9b48a8eb599d48bf725ed9fb462b3c47217b2ece
+results/timing_synth.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/timing_synth.rpt,copy,16286b0ec3641d21535d4390b049cbc6fdb08a10414fb4ce531c355dd4f1f490
+results/utilization_routed.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/utilization_routed.rpt,copy,9c585378f0d2a8da971a046a10e28cf0f07991cb3fada8a12873be69fecb2832
+results/utilization_synth.rpt,20261203-171817-deit-uram-cgt_yt9p/hg/reports/utilization_synth.rpt,copy,54edb3a05ce60536a759f7fb0344c930de8ef358bceb4c7345d385895be95c72

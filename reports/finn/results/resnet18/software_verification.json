@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "model": "ResNet18",
+  "part": "xcu250-figd2104-2-e",
+  "scope": "folded_onnx_software_execution",
+  "stream_edges": 222,
+  "config": "/mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/ResNet18/folding-1000fps.json",
+  "config_sha256": "2eaf293d396fdd8b3d995f874005895d14595dd7044d2c0c2b742dbfbebcc572",
+  "partition_sha256": "ab01aeab332095291b0589be2b3dda20b57ccdd7cca28b00feef03c6869ae03c",
+  "input_sha256": "4be576bd4b25b743ff649bba2612f1f87f326a2c418944ccac8accc6770f8255",
+  "expected_sha256": "205903cf557ae4636f9f85a7a8dd919334a350213095e67f0a6c3a848fe3c671",
+  "values": 10,
+  "max_abs_error": 0.0,
+  "atol": 0.001,
+  "rtol": 1e-05
+}

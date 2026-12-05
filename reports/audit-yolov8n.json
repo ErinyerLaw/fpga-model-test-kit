@@ -1,0 +1,9 @@
+{
+  "model": "yolov8n",
+  "execution": "folded-software.onnx",
+  "scope": "one_saved_vector",
+  "matches": 705600,
+  "values": 705600,
+  "max_abs_error": 0.0,
+  "passed": true
+}

@@ -1,0 +1,2416 @@
+{
+  "Defaults": {},
+  "Thresholding_rtl_0": {
+    "PE": 1
+  },
+  "FMPadding_rtl_0": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_0": {
+    "SIMD": 3,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_0": {
+    "PE": 16,
+    "SIMD": 3
+  },
+  "Shuffle_0": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_0": {
+    "PE": 2
+  },
+  "ElementwiseAdd_hls_0": {
+    "PE": 2
+  },
+  "DuplicateStreams_hls_0": {
+    "PE": 2
+  },
+  "PWPolyF_hls_0": {
+    "PE": 2
+  },
+  "ElementwiseMul_hls_1": {
+    "PE": 2
+  },
+  "Shuffle_1": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_1": {
+    "PE": 2
+  },
+  "FMPadding_rtl_1": {
+    "SIMD": 2
+  },
+  "ConvolutionInputGenerator_rtl_1": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_1": {
+    "PE": 32,
+    "SIMD": 4
+  },
+  "Shuffle_2": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_2": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_1": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_1": {
+    "PE": 1
+  },
+  "PWPolyF_hls_1": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_3": {
+    "PE": 1
+  },
+  "Shuffle_3": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_2": {
+    "PE": 1
+  },
+  "MVAU_rtl_2": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_0": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_4": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_5": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_2": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_3": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_2": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_3": {
+    "PE": 1
+  },
+  "PWPolyF_hls_2": {
+    "PE": 1
+  },
+  "PWPolyF_hls_3": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_6": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_7": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_4": {
+    "PE": 1
+  },
+  "Thresholding_rtl_3": {
+    "PE": 1
+  },
+  "Thresholding_rtl_4": {
+    "PE": 1
+  },
+  "Shuffle_4": {
+    "SIMD": 1
+  },
+  "DuplicateStreams_hls_5": {
+    "PE": 1
+  },
+  "Shuffle_5": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_5": {
+    "PE": 1
+  },
+  "FMPadding_rtl_2": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_2": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_3": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_6": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_8": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_4": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_6": {
+    "PE": 1
+  },
+  "PWPolyF_hls_4": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_9": {
+    "PE": 1
+  },
+  "Shuffle_7": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_6": {
+    "PE": 1
+  },
+  "FMPadding_rtl_3": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_3": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_4": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_8": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_10": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_5": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_7": {
+    "PE": 1
+  },
+  "PWPolyF_hls_5": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_11": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_6": {
+    "PE": 1
+  },
+  "Shuffle_9": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_7": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_0": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_5": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_10": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_12": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_7": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_8": {
+    "PE": 1
+  },
+  "PWPolyF_hls_6": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_13": {
+    "PE": 1
+  },
+  "Shuffle_11": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_8": {
+    "PE": 1
+  },
+  "FMPadding_rtl_4": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_4": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_6": {
+    "PE": 32,
+    "SIMD": 4
+  },
+  "Shuffle_12": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_14": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_8": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_9": {
+    "PE": 1
+  },
+  "PWPolyF_hls_7": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_15": {
+    "PE": 1
+  },
+  "Shuffle_13": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_9": {
+    "PE": 1
+  },
+  "MVAU_rtl_7": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_1": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_16": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_17": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_9": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_10": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_10": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_11": {
+    "PE": 1
+  },
+  "PWPolyF_hls_8": {
+    "PE": 1
+  },
+  "PWPolyF_hls_9": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_18": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_19": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_12": {
+    "PE": 1
+  },
+  "Thresholding_rtl_10": {
+    "PE": 1
+  },
+  "Thresholding_rtl_11": {
+    "PE": 1
+  },
+  "Shuffle_14": {
+    "SIMD": 1
+  },
+  "DuplicateStreams_hls_13": {
+    "PE": 1
+  },
+  "Shuffle_15": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_12": {
+    "PE": 1
+  },
+  "FMPadding_rtl_5": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_5": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_8": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_16": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_20": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_11": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_14": {
+    "PE": 1
+  },
+  "PWPolyF_hls_10": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_21": {
+    "PE": 1
+  },
+  "Shuffle_17": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_13": {
+    "PE": 1
+  },
+  "FMPadding_rtl_6": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_6": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_9": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_18": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_22": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_12": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_15": {
+    "PE": 1
+  },
+  "PWPolyF_hls_11": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_23": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_13": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_16": {
+    "PE": 1
+  },
+  "Shuffle_19": {
+    "SIMD": 1
+  },
+  "Shuffle_20": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_14": {
+    "PE": 1
+  },
+  "Thresholding_rtl_15": {
+    "PE": 1
+  },
+  "FMPadding_rtl_7": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_7": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_10": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_21": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_24": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_14": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_17": {
+    "PE": 1
+  },
+  "PWPolyF_hls_12": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_25": {
+    "PE": 1
+  },
+  "Shuffle_22": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_16": {
+    "PE": 1
+  },
+  "FMPadding_rtl_8": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_8": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_11": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_23": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_26": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_15": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_18": {
+    "PE": 1
+  },
+  "PWPolyF_hls_13": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_27": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_16": {
+    "PE": 1
+  },
+  "Shuffle_24": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_17": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_1": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_12": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_25": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_28": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_17": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_19": {
+    "PE": 1
+  },
+  "PWPolyF_hls_14": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_29": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_20": {
+    "PE": 1
+  },
+  "Shuffle_26": {
+    "SIMD": 1
+  },
+  "Shuffle_27": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_18": {
+    "PE": 1
+  },
+  "Thresholding_rtl_19": {
+    "PE": 1
+  },
+  "FMPadding_rtl_9": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_9": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_13": {
+    "PE": 32,
+    "SIMD": 4
+  },
+  "Shuffle_28": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_30": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_18": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_21": {
+    "PE": 1
+  },
+  "PWPolyF_hls_15": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_31": {
+    "PE": 1
+  },
+  "Shuffle_29": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_20": {
+    "PE": 1
+  },
+  "MVAU_rtl_14": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_2": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_32": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_33": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_19": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_20": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_22": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_23": {
+    "PE": 1
+  },
+  "PWPolyF_hls_16": {
+    "PE": 1
+  },
+  "PWPolyF_hls_17": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_34": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_35": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_24": {
+    "PE": 1
+  },
+  "Thresholding_rtl_21": {
+    "PE": 1
+  },
+  "Thresholding_rtl_22": {
+    "PE": 1
+  },
+  "Shuffle_30": {
+    "SIMD": 1
+  },
+  "DuplicateStreams_hls_25": {
+    "PE": 1
+  },
+  "Shuffle_31": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_23": {
+    "PE": 1
+  },
+  "FMPadding_rtl_10": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_10": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_15": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_32": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_36": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_21": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_26": {
+    "PE": 1
+  },
+  "PWPolyF_hls_18": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_37": {
+    "PE": 1
+  },
+  "Shuffle_33": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_24": {
+    "PE": 1
+  },
+  "FMPadding_rtl_11": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_11": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_16": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_34": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_38": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_22": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_27": {
+    "PE": 1
+  },
+  "PWPolyF_hls_19": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_39": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_23": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_28": {
+    "PE": 1
+  },
+  "Shuffle_35": {
+    "SIMD": 1
+  },
+  "Shuffle_36": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_25": {
+    "PE": 1
+  },
+  "Thresholding_rtl_26": {
+    "PE": 1
+  },
+  "FMPadding_rtl_12": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_12": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_17": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_37": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_40": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_24": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_29": {
+    "PE": 1
+  },
+  "PWPolyF_hls_20": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_41": {
+    "PE": 1
+  },
+  "Shuffle_38": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_27": {
+    "PE": 1
+  },
+  "FMPadding_rtl_13": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_13": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_18": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_39": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_42": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_25": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_30": {
+    "PE": 1
+  },
+  "PWPolyF_hls_21": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_43": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_26": {
+    "PE": 1
+  },
+  "Shuffle_40": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_28": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_2": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_19": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_41": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_44": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_27": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_31": {
+    "PE": 1
+  },
+  "PWPolyF_hls_22": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_45": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_32": {
+    "PE": 1
+  },
+  "Shuffle_42": {
+    "SIMD": 1
+  },
+  "Shuffle_43": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_29": {
+    "PE": 1
+  },
+  "Thresholding_rtl_30": {
+    "PE": 1
+  },
+  "FMPadding_rtl_14": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_14": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_20": {
+    "PE": 32,
+    "SIMD": 4
+  },
+  "Shuffle_44": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_46": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_28": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_33": {
+    "PE": 1
+  },
+  "PWPolyF_hls_23": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_47": {
+    "PE": 1
+  },
+  "Shuffle_45": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_31": {
+    "PE": 1
+  },
+  "MVAU_rtl_21": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_3": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_48": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_49": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_29": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_30": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_34": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_35": {
+    "PE": 1
+  },
+  "PWPolyF_hls_24": {
+    "PE": 1
+  },
+  "PWPolyF_hls_25": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_50": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_51": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_36": {
+    "PE": 1
+  },
+  "Thresholding_rtl_32": {
+    "PE": 1
+  },
+  "Thresholding_rtl_33": {
+    "PE": 1
+  },
+  "Shuffle_46": {
+    "SIMD": 1
+  },
+  "DuplicateStreams_hls_37": {
+    "PE": 1
+  },
+  "Shuffle_47": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_34": {
+    "PE": 1
+  },
+  "FMPadding_rtl_15": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_15": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_22": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_48": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_52": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_31": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_38": {
+    "PE": 1
+  },
+  "PWPolyF_hls_26": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_53": {
+    "PE": 1
+  },
+  "Shuffle_49": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_35": {
+    "PE": 1
+  },
+  "FMPadding_rtl_16": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_16": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_23": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_50": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_54": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_32": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_39": {
+    "PE": 1
+  },
+  "PWPolyF_hls_27": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_55": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_33": {
+    "PE": 1
+  },
+  "Shuffle_51": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_36": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_3": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_24": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_52": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_56": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_34": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_40": {
+    "PE": 1
+  },
+  "PWPolyF_hls_28": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_57": {
+    "PE": 1
+  },
+  "Shuffle_53": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_37": {
+    "PE": 1
+  },
+  "MVAU_rtl_25": {
+    "PE": 4,
+    "SIMD": 4
+  },
+  "Shuffle_54": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_58": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_35": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_41": {
+    "PE": 1
+  },
+  "PWPolyF_hls_29": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_59": {
+    "PE": 1
+  },
+  "Shuffle_55": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_38": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_42": {
+    "PE": 1
+  },
+  "FMPadding_rtl_17": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_17": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "Pool_hls_0": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_43": {
+    "PE": 1
+  },
+  "FMPadding_rtl_18": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_18": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "Pool_hls_1": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_44": {
+    "PE": 1
+  },
+  "FMPadding_rtl_19": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_19": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "Pool_hls_2": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_4": {
+    "SIMD": 1
+  },
+  "Requant_hls_0": {
+    "PE": 1
+  },
+  "MVAU_rtl_26": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_56": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_60": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_36": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_45": {
+    "PE": 1
+  },
+  "PWPolyF_hls_30": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_61": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_46": {
+    "PE": 1
+  },
+  "Shuffle_57": {
+    "SIMD": 1
+  },
+  "Shuffle_58": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_39": {
+    "PE": 1
+  },
+  "Thresholding_rtl_40": {
+    "PE": 1
+  },
+  "UpsampleNearestNeighbour_hls_0": {
+    "SIMD": 1
+  },
+  "StreamingConcat_hls_5": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_27": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_4": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_62": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_63": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_37": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_38": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_47": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_48": {
+    "PE": 1
+  },
+  "PWPolyF_hls_31": {
+    "PE": 1
+  },
+  "PWPolyF_hls_32": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_64": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_65": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_49": {
+    "PE": 1
+  },
+  "Thresholding_rtl_41": {
+    "PE": 1
+  },
+  "Thresholding_rtl_42": {
+    "PE": 1
+  },
+  "Thresholding_rtl_43": {
+    "PE": 1
+  },
+  "FMPadding_rtl_20": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_20": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_28": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_59": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_66": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_39": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_50": {
+    "PE": 1
+  },
+  "PWPolyF_hls_33": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_67": {
+    "PE": 1
+  },
+  "Shuffle_60": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_44": {
+    "PE": 1
+  },
+  "FMPadding_rtl_21": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_21": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_29": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_61": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_68": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_40": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_51": {
+    "PE": 1
+  },
+  "PWPolyF_hls_34": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_69": {
+    "PE": 1
+  },
+  "Shuffle_62": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_45": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_6": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_30": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_63": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_70": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_41": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_52": {
+    "PE": 1
+  },
+  "PWPolyF_hls_35": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_71": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_53": {
+    "PE": 1
+  },
+  "Shuffle_64": {
+    "SIMD": 1
+  },
+  "Shuffle_65": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_46": {
+    "PE": 1
+  },
+  "Thresholding_rtl_47": {
+    "PE": 1
+  },
+  "UpsampleNearestNeighbour_hls_1": {
+    "SIMD": 1
+  },
+  "StreamingConcat_hls_7": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_31": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_5": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_72": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_73": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_42": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_43": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_54": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_55": {
+    "PE": 1
+  },
+  "PWPolyF_hls_36": {
+    "PE": 1
+  },
+  "PWPolyF_hls_37": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_74": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_75": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_56": {
+    "PE": 1
+  },
+  "Thresholding_rtl_48": {
+    "PE": 1
+  },
+  "Thresholding_rtl_49": {
+    "PE": 1
+  },
+  "Thresholding_rtl_50": {
+    "PE": 1
+  },
+  "FMPadding_rtl_22": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_22": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_32": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_66": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_76": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_44": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_57": {
+    "PE": 1
+  },
+  "PWPolyF_hls_38": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_77": {
+    "PE": 1
+  },
+  "Shuffle_67": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_51": {
+    "PE": 1
+  },
+  "FMPadding_rtl_23": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_23": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_33": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_68": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_78": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_45": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_58": {
+    "PE": 1
+  },
+  "PWPolyF_hls_39": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_79": {
+    "PE": 1
+  },
+  "Shuffle_69": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_52": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_8": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_34": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_70": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_80": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_46": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_59": {
+    "PE": 1
+  },
+  "PWPolyF_hls_40": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_81": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_60": {
+    "PE": 1
+  },
+  "Shuffle_71": {
+    "SIMD": 1
+  },
+  "Shuffle_72": {
+    "SIMD": 1
+  },
+  "Shuffle_73": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_53": {
+    "PE": 1
+  },
+  "Thresholding_rtl_54": {
+    "PE": 1
+  },
+  "Thresholding_rtl_55": {
+    "PE": 1
+  },
+  "FMPadding_rtl_24": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_25": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_26": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_24": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_25": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_26": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_35": {
+    "PE": 80,
+    "SIMD": 4
+  },
+  "MVAU_rtl_36": {
+    "PE": 64,
+    "SIMD": 4
+  },
+  "MVAU_rtl_37": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_74": {
+    "SIMD": 1
+  },
+  "Shuffle_75": {
+    "SIMD": 1
+  },
+  "Shuffle_76": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_82": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_83": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_84": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_47": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_48": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_49": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_61": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_62": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_63": {
+    "PE": 1
+  },
+  "PWPolyF_hls_41": {
+    "PE": 1
+  },
+  "PWPolyF_hls_42": {
+    "PE": 1
+  },
+  "PWPolyF_hls_43": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_85": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_86": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_87": {
+    "PE": 1
+  },
+  "Shuffle_77": {
+    "SIMD": 1
+  },
+  "Shuffle_78": {
+    "SIMD": 1
+  },
+  "Shuffle_79": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_56": {
+    "PE": 1
+  },
+  "Thresholding_rtl_57": {
+    "PE": 1
+  },
+  "Thresholding_rtl_58": {
+    "PE": 1
+  },
+  "FMPadding_rtl_27": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_28": {
+    "SIMD": 1
+  },
+  "StreamingConcat_hls_9": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_27": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_28": {
+    "SIMD": 4,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_38": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "MVAU_rtl_39": {
+    "PE": 64,
+    "SIMD": 4
+  },
+  "MVAU_rtl_40": {
+    "PE": 80,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_6": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_88": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_89": {
+    "PE": 1
+  },
+  "Shuffle_80": {
+    "SIMD": 1
+  },
+  "Shuffle_81": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_90": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_91": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_50": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_51": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_52": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_53": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_64": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_65": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_66": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_67": {
+    "PE": 1
+  },
+  "PWPolyF_hls_44": {
+    "PE": 1
+  },
+  "PWPolyF_hls_45": {
+    "PE": 1
+  },
+  "PWPolyF_hls_46": {
+    "PE": 1
+  },
+  "PWPolyF_hls_47": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_92": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_93": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_94": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_95": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_68": {
+    "PE": 1
+  },
+  "Thresholding_rtl_59": {
+    "PE": 1
+  },
+  "Thresholding_rtl_60": {
+    "PE": 1
+  },
+  "Thresholding_rtl_61": {
+    "PE": 1
+  },
+  "Shuffle_82": {
+    "SIMD": 1
+  },
+  "Shuffle_83": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_62": {
+    "PE": 1
+  },
+  "Thresholding_rtl_63": {
+    "PE": 1
+  },
+  "FMPadding_rtl_29": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_41": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "MVAU_rtl_42": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "ConvolutionInputGenerator_rtl_29": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_43": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_84": {
+    "SIMD": 1
+  },
+  "Shuffle_85": {
+    "SIMD": 1
+  },
+  "ElementwiseAdd_hls_54": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_55": {
+    "PE": 1
+  },
+  "Shuffle_86": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_96": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_56": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_69": {
+    "PE": 1
+  },
+  "PWPolyF_hls_48": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_97": {
+    "PE": 1
+  },
+  "Shuffle_87": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_64": {
+    "PE": 1
+  },
+  "FMPadding_rtl_30": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_30": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_44": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_88": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_98": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_57": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_70": {
+    "PE": 1
+  },
+  "PWPolyF_hls_49": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_99": {
+    "PE": 1
+  },
+  "Shuffle_89": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_65": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_10": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_45": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_90": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_100": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_58": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_71": {
+    "PE": 1
+  },
+  "PWPolyF_hls_50": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_101": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_72": {
+    "PE": 1
+  },
+  "Shuffle_91": {
+    "SIMD": 1
+  },
+  "Shuffle_92": {
+    "SIMD": 1
+  },
+  "Shuffle_93": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_66": {
+    "PE": 1
+  },
+  "Thresholding_rtl_67": {
+    "PE": 1
+  },
+  "Thresholding_rtl_68": {
+    "PE": 1
+  },
+  "FMPadding_rtl_31": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_32": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_33": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_31": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_32": {
+    "SIMD": 2,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_33": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_46": {
+    "PE": 40,
+    "SIMD": 4
+  },
+  "MVAU_rtl_47": {
+    "PE": 32,
+    "SIMD": 4
+  },
+  "MVAU_rtl_48": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_94": {
+    "SIMD": 1
+  },
+  "Shuffle_95": {
+    "SIMD": 1
+  },
+  "Shuffle_96": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_102": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_103": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_104": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_59": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_60": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_61": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_73": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_74": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_75": {
+    "PE": 1
+  },
+  "PWPolyF_hls_51": {
+    "PE": 1
+  },
+  "PWPolyF_hls_52": {
+    "PE": 1
+  },
+  "PWPolyF_hls_53": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_105": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_106": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_107": {
+    "PE": 1
+  },
+  "Shuffle_97": {
+    "SIMD": 1
+  },
+  "Shuffle_98": {
+    "SIMD": 1
+  },
+  "Shuffle_99": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_69": {
+    "PE": 1
+  },
+  "Thresholding_rtl_70": {
+    "PE": 1
+  },
+  "Thresholding_rtl_71": {
+    "PE": 1
+  },
+  "FMPadding_rtl_34": {
+    "SIMD": 1
+  },
+  "StreamingConcat_hls_11": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_35": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_34": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_35": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_49": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "MVAU_rtl_50": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "MVAU_rtl_51": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "StreamingSplit_hls_7": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_108": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_109": {
+    "PE": 1
+  },
+  "Shuffle_100": {
+    "SIMD": 1
+  },
+  "Shuffle_101": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_110": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_111": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_62": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_63": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_64": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_76": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_77": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_65": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_78": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_79": {
+    "PE": 1
+  },
+  "PWPolyF_hls_54": {
+    "PE": 1
+  },
+  "PWPolyF_hls_55": {
+    "PE": 1
+  },
+  "PWPolyF_hls_56": {
+    "PE": 1
+  },
+  "PWPolyF_hls_57": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_112": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_113": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_114": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_80": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_115": {
+    "PE": 1
+  },
+  "Thresholding_rtl_72": {
+    "PE": 1
+  },
+  "Thresholding_rtl_73": {
+    "PE": 1
+  },
+  "Thresholding_rtl_74": {
+    "PE": 1
+  },
+  "Shuffle_102": {
+    "SIMD": 1
+  },
+  "Shuffle_103": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_75": {
+    "PE": 1
+  },
+  "Thresholding_rtl_76": {
+    "PE": 1
+  },
+  "FMPadding_rtl_36": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_52": {
+    "PE": 2,
+    "SIMD": 4
+  },
+  "ConvolutionInputGenerator_rtl_36": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_53": {
+    "PE": 1,
+    "SIMD": 8
+  },
+  "MVAU_rtl_54": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_104": {
+    "SIMD": 1
+  },
+  "Shuffle_105": {
+    "SIMD": 1
+  },
+  "ElementwiseAdd_hls_66": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_67": {
+    "PE": 1
+  },
+  "Shuffle_106": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_116": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_68": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_81": {
+    "PE": 1
+  },
+  "PWPolyF_hls_58": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_117": {
+    "PE": 1
+  },
+  "Shuffle_107": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_77": {
+    "PE": 1
+  },
+  "FMPadding_rtl_37": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_37": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_55": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_108": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_118": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_69": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_82": {
+    "PE": 1
+  },
+  "PWPolyF_hls_59": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_119": {
+    "PE": 1
+  },
+  "Shuffle_109": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_78": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_12": {
+    "SIMD": 1
+  },
+  "MVAU_rtl_56": {
+    "PE": 8,
+    "SIMD": 4
+  },
+  "Shuffle_110": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_120": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_70": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_83": {
+    "PE": 1
+  },
+  "PWPolyF_hls_60": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_121": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_84": {
+    "PE": 1
+  },
+  "Shuffle_111": {
+    "SIMD": 1
+  },
+  "Shuffle_112": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_79": {
+    "PE": 1
+  },
+  "Thresholding_rtl_80": {
+    "PE": 1
+  },
+  "FMPadding_rtl_38": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_39": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_38": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_39": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_57": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "MVAU_rtl_58": {
+    "PE": 16,
+    "SIMD": 4
+  },
+  "Shuffle_113": {
+    "SIMD": 1
+  },
+  "Shuffle_114": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_122": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_123": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_71": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_72": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_85": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_86": {
+    "PE": 1
+  },
+  "PWPolyF_hls_61": {
+    "PE": 1
+  },
+  "PWPolyF_hls_62": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_124": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_125": {
+    "PE": 1
+  },
+  "Shuffle_115": {
+    "SIMD": 1
+  },
+  "Shuffle_116": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_81": {
+    "PE": 1
+  },
+  "Thresholding_rtl_82": {
+    "PE": 1
+  },
+  "FMPadding_rtl_40": {
+    "SIMD": 1
+  },
+  "FMPadding_rtl_41": {
+    "SIMD": 1
+  },
+  "ConvolutionInputGenerator_rtl_40": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "ConvolutionInputGenerator_rtl_41": {
+    "SIMD": 1,
+    "parallel_window": 0
+  },
+  "MVAU_rtl_59": {
+    "PE": 4,
+    "SIMD": 4
+  },
+  "MVAU_rtl_60": {
+    "PE": 4,
+    "SIMD": 4
+  },
+  "Shuffle_117": {
+    "SIMD": 1
+  },
+  "Shuffle_118": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_126": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_127": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_73": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_74": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_87": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_88": {
+    "PE": 1
+  },
+  "PWPolyF_hls_63": {
+    "PE": 1
+  },
+  "PWPolyF_hls_64": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_128": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_129": {
+    "PE": 1
+  },
+  "Shuffle_119": {
+    "SIMD": 1
+  },
+  "Shuffle_120": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_83": {
+    "PE": 1
+  },
+  "Thresholding_rtl_84": {
+    "PE": 1
+  },
+  "MVAU_rtl_61": {
+    "PE": 1,
+    "SIMD": 2
+  },
+  "MVAU_rtl_62": {
+    "PE": 1,
+    "SIMD": 2
+  },
+  "Shuffle_121": {
+    "SIMD": 1
+  },
+  "Shuffle_122": {
+    "SIMD": 1
+  },
+  "ElementwiseAdd_hls_75": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_76": {
+    "PE": 1
+  },
+  "StreamingConcat_hls_13": {
+    "SIMD": 1
+  },
+  "StreamingConcat_hls_14": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_130": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_131": {
+    "PE": 1
+  },
+  "PWPolyF_hls_65": {
+    "PE": 1
+  },
+  "Shuffle_123": {
+    "SIMD": 1
+  },
+  "HWSoftmax_hls_0": {
+    "SIMD": 1
+  },
+  "Shuffle_124": {
+    "SIMD": 1
+  },
+  "Thresholding_rtl_85": {
+    "PE": 1
+  },
+  "MVAU_rtl_63": {
+    "PE": 1,
+    "SIMD": 1
+  },
+  "Shuffle_125": {
+    "SIMD": 1
+  },
+  "Shuffle_126": {
+    "SIMD": 1
+  },
+  "StreamingSplit_hls_8": {
+    "SIMD": 1
+  },
+  "Shuffle_127": {
+    "SIMD": 1
+  },
+  "Shuffle_128": {
+    "SIMD": 1
+  },
+  "ElementwiseMul_hls_132": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_133": {
+    "PE": 1
+  },
+  "ElementwiseSub_hls_0": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_77": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_89": {
+    "PE": 1
+  },
+  "DuplicateStreams_hls_90": {
+    "PE": 1
+  },
+  "ElementwiseAdd_hls_78": {
+    "PE": 1
+  },
+  "ElementwiseSub_hls_1": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_134": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_135": {
+    "PE": 1
+  },
+  "ElementwiseMul_hls_136": {
+    "PE": 1
+  }
+}

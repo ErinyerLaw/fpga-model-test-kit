@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "partition_sha256": "1c032a270b3400bd0d34b2bd19b8ec4268ffcc2811fce33221223d3938bf4bca",
+  "estimated_resources": {
+    "BRAM_18K": 4317,
+    "URAM": 673,
+    "LUT": 455634,
+    "DSP": 2389
+  },
+  "part": "xcvu9p-flga2104-2-i",
+  "capacity": {
+    "BRAM_18K": 4320,
+    "URAM": 960,
+    "LUT": 1182240,
+    "DSP": 6840
+  },
+  "measured_hls_reports": 532,
+  "exceeded": [],
+  "software_output_values": 705600,
+  "max_abs_error": 0.0
+}

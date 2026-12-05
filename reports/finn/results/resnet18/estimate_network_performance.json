@@ -1,0 +1,7 @@
+{
+  "critical_path_cycles": 9120010,
+  "max_cycles": 133120,
+  "max_cycles_node_name": "InnerShuffle_rtl_0",
+  "estimated_throughput_fps": 751.2019230769231,
+  "estimated_latency_ns": 91200100.0
+}

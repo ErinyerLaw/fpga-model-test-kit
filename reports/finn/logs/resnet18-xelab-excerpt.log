@@ -1,0 +1,4 @@
+Completed static elaboration
+Completed simulation data flow analysis
+/home/erinyer/amd/2026.1/Vivado/bin/rdiArgs.sh: line 60: 2720737 Killed                  "$RDI_PROG" "$@"
+subprocess.CalledProcessError: Command '['xelab', 'work.glbl', 'work.finn_design_wrapper', '-relax', '-prj', 'rtlsim.prj', '-dll', '-s', 'finn_design_wrapper', '--mt', 'off', '-L', 'smartconnect_v1_0', '-L', 'axi_protocol_checker_v1_1_12', '-L', 'axi_protocol_checker_v1_1_13', '-L', 'axis_protocol_checker_v1_1_11', '-L', 'axis_protocol_checker_v1_1_12', '-L', 'xil_defaultlib', '-L', 'unisims_ver', '-L', 'xpm', '-L', 'floating_point_v7_1_16', '-L', 'floating_point_v7_0_21', '-L', 'floating_point_v7_1_18', '-L', 'floating_point_v7_1_15', '-L', 'floating_point_v7_1_19', '-L', 'floating_point_v7_1_21', '-L', 'floating_point_v7_0_26']' returned non-zero exit status 137.

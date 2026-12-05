@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "post_route_functional_netlist",
+  "checkpoint": "/home/erinyer/amd-nightly/native-runs/20261202-015028-finn-CNV-U250-4t45ezc6/build/vivado_stitch_proj_c_00khvz/finn_design_routed.dcp",
+  "atol": 0.001,
+  "rtol": 1e-05,
+  "actual_shape": [
+    1,
+    10
+  ],
+  "expected_shape": [
+    1,
+    10
+  ],
+  "matched_values": 10,
+  "values": 10,
+  "max_abs_error": 0.0
+}

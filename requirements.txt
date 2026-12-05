@@ -1,0 +1,13 @@
+numpy==1.24.1
+scipy==1.10.1
+networkx==3.4.2
+onnx==1.17.0
+onnxruntime==1.18.1
+onnxoptimizer==0.4.2
+protobuf==5.29.6
+tqdm==4.64.1
+bitstring==4.2.3
+clize==5.0.1
+Pillow==12.3.0
+opencv-python-headless==4.11.0.86
+pycocotools==2.0.10

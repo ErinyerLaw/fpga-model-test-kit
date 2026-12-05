@@ -1,0 +1,26 @@
+{
+  "model": "cnv",
+  "execution": "software-before-hardware.onnx",
+  "scope": "one_saved_vector",
+  "matches": 10,
+  "values": 10,
+  "max_abs_error": 0.0,
+  "passed": true,
+  "original_vs_adapted_synthetic_images": [
+    {
+      "original_top1": 2,
+      "adapted_top1": 2,
+      "max_abs_difference": 1.1920928955078125e-07
+    },
+    {
+      "original_top1": 2,
+      "adapted_top1": 2,
+      "max_abs_difference": 1.1920928955078125e-07
+    },
+    {
+      "original_top1": 4,
+      "adapted_top1": 4,
+      "max_abs_difference": 1.1920928955078125e-07
+    }
+  ]
+}

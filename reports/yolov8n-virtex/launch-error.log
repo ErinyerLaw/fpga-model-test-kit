@@ -1,0 +1,7 @@
+Vivado Virtex failed: /home/erinyer/amd/2026.1/Vivado/bin/vivado exited with code 42. See /mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/YOLOv8n/dfl-verified-120fps/YOLOv8n-preflight-r8m134ut/preflight-Virtex/console.log
+Traceback (most recent call last):
+  File "/mnt/c/Users/edyar/.codex/.chatgpt-projects/g-p-6ad5debd58448191854863b97d0a105b/work/isp_full_synthesis/run_verified_finn.py", line 94, in <module>
+    main()
+  File "/mnt/c/Users/edyar/.codex/.chatgpt-projects/g-p-6ad5debd58448191854863b97d0a105b/work/isp_full_synthesis/run_verified_finn.py", line 79, in main
+    raise RuntimeError(failures[args.target])
+RuntimeError: /home/erinyer/amd/2026.1/Vivado/bin/vivado exited with code 42. See /mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/YOLOv8n/dfl-verified-120fps/YOLOv8n-preflight-r8m134ut/preflight-Virtex/console.log

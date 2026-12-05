@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "model": "YOLOv8n",
+  "part": "xcu250-figd2104-2-e",
+  "scope": "folded_onnx_software_execution",
+  "stream_edges": 1005,
+  "config": "/mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/YOLOv8n/dfl-folding/folding-120fps.json",
+  "config_sha256": "334e34d4bcb5763d066e7e83a292a97dc047ee4b891479da73c598c24597aca7",
+  "partition_sha256": "dbe6b6b3ee1a85e6922926dd0ac18d511d9e4b12f38105cdc32f86c1a1d6e9d6",
+  "parent": "/mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/YOLOv8n/dfl-checkpoint/intermediate_models/dataflow_parent.onnx",
+  "parent_sha256": "cc59394d222d774ee08e38aaf02bad7ddc19fc7e5aa903259340ba6bd968b40f",
+  "reference_dir": "/mnt/d/ISP Project/full_synth_runs/20261202-u250-parallelism/YOLOv8n/dfl-verified-120fps/functional_reference",
+  "input_sha256": "0803d64cb3a3bbd550fc38117ba101de5024a91be2e9e70afc4c392d7e9f920a",
+  "expected_sha256": "43a67afda686930c3ca57c2ee0da0cfb9747c568c1724dc3e8a5c041fb69ebcc",
+  "output_sha256": "8642eaa5e404117d0f9c0c53c6f3c1e31efb18c3a5cd2d3a2d1f1fa21977f9fa",
+  "values": 705600,
+  "max_abs_error": 26.334228515625,
+  "atol": 0.001,
+  "rtol": 1e-05,
+  "exact_sigmoid_max_abs_error": 0.0,
+  "folding_max_abs_error": 0.0,
+  "approximation_bbox_max_abs_error_px": 26.334228515625,
+  "approximation_bbox_mean_abs_error_px": 1.1235425472259521,
+  "approximation_score_max_abs_error": 0.006379067897796631,
+  "activation_cpp": {
+    "variants": 1,
+    "values_per_variant": 65537,
+    "max_abs_error": 0.0
+  }
+}

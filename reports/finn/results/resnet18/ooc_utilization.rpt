@@ -1,0 +1,887 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Thu Dec  3 03:26:24 2026
+| Host         : Raven running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_utilization -file ooc_utilization.rpt
+| Design       : finn_design_wrapper
+| Device       : xcu250-figd2104-2-e
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. CLB Logic
+1.1 Summary of Registers by Type
+2. CLB Logic Distribution
+3. BLOCKRAM
+4. ARITHMETIC
+5. I/O
+6. CLOCK
+7. ADVANCED
+8. CONFIGURATION
+9. Primitives
+10. Black Boxes
+11. Instantiated Netlists
+12. SLR Connectivity
+13. SLR Connectivity Matrix
+14. SLR CLB Logic and Dedicated Block Utilization
+15. SLR IO Utilization
+
+1. CLB Logic
+------------
+
++----------------------------+--------+-------+------------+-----------+-------+
+|          Site Type         |  Used  | Fixed | Prohibited | Available | Util% |
++----------------------------+--------+-------+------------+-----------+-------+
+| CLB LUTs                   | 384766 |     0 |          0 |   1728000 | 22.27 |
+|   LUT as Logic             | 345532 |     0 |          0 |   1728000 | 20.00 |
+|   LUT as Memory            |  39234 |     0 |          0 |    791040 |  4.96 |
+|     LUT as Distributed RAM |  11654 |     0 |            |           |       |
+|     LUT as Shift Register  |  27580 |     0 |            |           |       |
+| CLB Registers              | 391478 |     0 |          0 |   3456000 | 11.33 |
+|   Register as Flip Flop    | 391478 |     0 |          0 |   3456000 | 11.33 |
+|   Register as Latch        |      0 |     0 |          0 |   3456000 |  0.00 |
+| CARRY8                     |  20626 |     0 |          0 |    216000 |  9.55 |
+| F7 Muxes                   |  36628 |     0 |          0 |    864000 |  4.24 |
+| F8 Muxes                   |  15977 |     0 |          0 |    432000 |  3.70 |
+| F9 Muxes                   |      0 |     0 |          0 |    216000 |  0.00 |
+| Unique Control Sets        |   5855 |       |          0 |    432000 |  1.36 |
++----------------------------+--------+-------+------------+-----------+-------+
+* Warning! LUT value is adjusted to account for LUT combining.
+** Note: Available Control Sets calculated as Slices * 2, Review the Control Sets Report for more information regarding control sets.
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++--------+--------------+-------------+--------------+
+|  Total | Clock Enable | Synchronous | Asynchronous |
++--------+--------------+-------------+--------------+
+| 0      |            _ |           - |            - |
+| 0      |            _ |           - |          Set |
+| 0      |            _ |           - |        Reset |
+| 0      |            _ |         Set |            - |
+| 0      |            _ |       Reset |            - |
+| 0      |          Yes |           - |            - |
+| 0      |          Yes |           - |          Set |
+| 0      |          Yes |           - |        Reset |
+| 4770   |          Yes |         Set |            - |
+| 386708 |          Yes |       Reset |            - |
++--------+--------------+-------------+--------------+
+
+
+2. CLB Logic Distribution
+-------------------------
+
++--------------------------------------------+--------+-------+------------+-----------+-------+
+|                  Site Type                 |  Used  | Fixed | Prohibited | Available | Util% |
++--------------------------------------------+--------+-------+------------+-----------+-------+
+| CLB                                        |  88167 |     0 |          0 |    216000 | 40.82 |
+|   CLBL                                     |  46581 |     0 |            |           |       |
+|   CLBM                                     |  41586 |     0 |            |           |       |
+| LUT as Logic                               | 345532 |     0 |          0 |   1728000 | 20.00 |
+|   using O5 output only                     |   1147 |       |            |           |       |
+|   using O6 output only                     | 264060 |       |            |           |       |
+|   using O5 and O6                          |  80325 |       |            |           |       |
+| LUT as Memory                              |  39234 |     0 |          0 |    791040 |  4.96 |
+|   LUT as Distributed RAM                   |  11654 |     0 |            |           |       |
+|     using O5 output only                   |      0 |       |            |           |       |
+|     using O6 output only                   |  11470 |       |            |           |       |
+|     using O5 and O6                        |    184 |       |            |           |       |
+|   LUT as Shift Register                    |  27580 |     0 |            |           |       |
+|     using O5 output only                   |      0 |       |            |           |       |
+|     using O6 output only                   |   1480 |       |            |           |       |
+|     using O5 and O6                        |  26100 |       |            |           |       |
+| CLB Registers                              | 391478 |     0 |          0 |   3456000 | 11.33 |
+|   Register driven from within the CLB      | 154050 |       |            |           |       |
+|   Register driven from outside the CLB     | 237428 |       |            |           |       |
+|     LUT in front of the register is unused | 167470 |       |            |           |       |
+|     LUT in front of the register is used   |  69958 |       |            |           |       |
++--------------------------------------------+--------+-------+------------+-----------+-------+
+
+
+3. BLOCKRAM
+-----------
+
++-------------------+--------+-------+------------+-----------+-------+
+|     Site Type     |  Used  | Fixed | Prohibited | Available | Util% |
++-------------------+--------+-------+------------+-----------+-------+
+| Block RAM Tile    | 1814.5 |     0 |          0 |      2688 | 67.50 |
+|   RAMB36/FIFO*    |   1770 |     0 |          0 |      2688 | 65.85 |
+|     RAMB36E2 only |   1770 |       |            |           |       |
+|   RAMB18          |     89 |     0 |          0 |      5376 |  1.66 |
+|     RAMB18E2 only |     89 |       |            |           |       |
+| URAM              |    209 |     0 |          0 |      1280 | 16.33 |
++-------------------+--------+-------+------------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2. However, if a FIFO18E2 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E2
+
+
+4. ARITHMETIC
+-------------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| DSPs           | 1090 |     0 |          0 |     12288 |  8.87 |
+|   DSP48E2 only | 1090 |       |            |           |       |
++----------------+------+-------+------------+-----------+-------+
+
+
+5. I/O
+------
+
++------------------+------+-------+------------+-----------+-------+
+|     Site Type    | Used | Fixed | Prohibited | Available | Util% |
++------------------+------+-------+------------+-----------+-------+
+| Bonded IOB       |    0 |     0 |          0 |       676 |  0.00 |
+|   HPIOB_M        |    0 |     0 |          0 |       312 |  0.00 |
+|   HPIOB_S        |    0 |     0 |          0 |       312 |  0.00 |
+|   HPIOB_SNGL     |    0 |     0 |          0 |        52 |  0.00 |
+| HPIOBDIFFINBUF   |    0 |     0 |          0 |       384 |  0.00 |
+| HPIOBDIFFOUTBUF  |    0 |     0 |          0 |       384 |  0.00 |
+| BITSLICE_CONTROL |    0 |     0 |          0 |       128 |  0.00 |
+| BITSLICE_RX_TX   |    0 |     0 |          0 |      4992 |  0.00 |
+| BITSLICE_TX      |    0 |     0 |          0 |       128 |  0.00 |
+| RIU_OR           |    0 |     0 |          0 |        64 |  0.00 |
++------------------+------+-------+------------+-----------+-------+
+
+
+6. CLOCK
+--------
+
++------------+------+-------+------------+-----------+-------+
+|  Site Type | Used | Fixed | Prohibited | Available | Util% |
++------------+------+-------+------------+-----------+-------+
+| BUFGCE     |   68 |     0 |          0 |       384 | 17.71 |
+| BUFGCE_DIV |    0 |     0 |          0 |        64 |  0.00 |
+| BUFG_GT    |    0 |     0 |          0 |       768 |  0.00 |
+| BUFGCTRL*  |    0 |     0 |          0 |       128 |  0.00 |
+| PLL        |    0 |     0 |          0 |        32 |  0.00 |
+| MMCM       |    0 |     0 |          0 |        16 |  0.00 |
++------------+------+-------+------------+-----------+-------+
+* Note: Each used BUFGCTRL counts as two GLOBAL CLOCK BUFFERs. This table does not include global clocking resources, only buffer cell usage. See the Clock Utilization Report (report_clock_utilization) for detailed accounting of global clocking resource availability.
+
+
+7. ADVANCED
+-----------
+
++-----------------+------+-------+------------+-----------+-------+
+|    Site Type    | Used | Fixed | Prohibited | Available | Util% |
++-----------------+------+-------+------------+-----------+-------+
+| CMACE4          |    0 |     0 |          0 |        12 |  0.00 |
+| GTYE4_CHANNEL   |    0 |     0 |          0 |        24 |  0.00 |
+| GTYE4_COMMON    |    0 |     0 |          0 |         6 |  0.00 |
+| ILKNE4          |    0 |     0 |          0 |         8 |  0.00 |
+| OBUFDS_GTE4     |    0 |     0 |          0 |        12 |  0.00 |
+| OBUFDS_GTE4_ADV |    0 |     0 |          0 |        12 |  0.00 |
+| PCIE40E4        |    0 |     0 |          0 |         4 |  0.00 |
+| SYSMONE4        |    0 |     0 |          0 |         4 |  0.00 |
++-----------------+------+-------+------------+-----------+-------+
+
+
+8. CONFIGURATION
+----------------
+
++-------------+------+-------+------------+-----------+-------+
+|  Site Type  | Used | Fixed | Prohibited | Available | Util% |
++-------------+------+-------+------------+-----------+-------+
+| BSCANE2     |    0 |     0 |          0 |        16 |  0.00 |
+| DNA_PORTE2  |    0 |     0 |          0 |         4 |  0.00 |
+| EFUSE_USR   |    0 |     0 |          0 |         4 |  0.00 |
+| FRAME_ECCE4 |    0 |     0 |          0 |         4 |  0.00 |
+| ICAPE3      |    0 |     0 |          0 |         8 |  0.00 |
+| MASTER_JTAG |    0 |     0 |          0 |         4 |  0.00 |
+| STARTUPE3   |    0 |     0 |          0 |         4 |  0.00 |
++-------------+------+-------+------------+-----------+-------+
+
+
+9. Primitives
+-------------
+
++----------+--------+---------------------+
+| Ref Name |  Used  | Functional Category |
++----------+--------+---------------------+
+| FDRE     | 386708 |            Register |
+| LUT6     | 135115 |                 CLB |
+| LUT2     | 103750 |                 CLB |
+| LUT4     | 100323 |                 CLB |
+| SRL16E   |  53480 |                 CLB |
+| LUT3     |  52535 |                 CLB |
+| MUXF7    |  36628 |                 CLB |
+| LUT5     |  29216 |                 CLB |
+| CARRY8   |  20626 |                 CLB |
+| MUXF8    |  15977 |                 CLB |
+| RAMD64E  |  11278 |                 CLB |
+| LUT1     |   4918 |                 CLB |
+| FDSE     |   4770 |            Register |
+| RAMB36E2 |   1770 |            BLOCKRAM |
+| DSP48E2  |   1090 |          Arithmetic |
+| RAMS32   |    218 |                 CLB |
+| URAM288  |    209 |            BLOCKRAM |
+| SRLC32E  |    200 |                 CLB |
+| RAMS64E  |    192 |                 CLB |
+| RAMD32   |    150 |                 CLB |
+| RAMB18E2 |     89 |            BLOCKRAM |
+| BUFGCE   |     68 |               Clock |
++----------+--------+---------------------+
+
+
+10. Black Boxes
+---------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+11. Instantiated Netlists
+-------------------------
+
++--------------------------------------------------+------+
+|                     Ref Name                     | Used |
++--------------------------------------------------+------+
+| finn_design_Thresholding_rtl_9_0                 |    1 |
+| finn_design_Thresholding_rtl_8_0                 |    1 |
+| finn_design_Thresholding_rtl_7_0                 |    1 |
+| finn_design_Thresholding_rtl_6_0                 |    1 |
+| finn_design_Thresholding_rtl_5_0                 |    1 |
+| finn_design_Thresholding_rtl_4_0                 |    1 |
+| finn_design_Thresholding_rtl_3_0                 |    1 |
+| finn_design_Thresholding_rtl_2_0                 |    1 |
+| finn_design_Thresholding_rtl_1_0                 |    1 |
+| finn_design_Thresholding_rtl_19_0                |    1 |
+| finn_design_Thresholding_rtl_18_0                |    1 |
+| finn_design_Thresholding_rtl_17_0                |    1 |
+| finn_design_Thresholding_rtl_16_0                |    1 |
+| finn_design_Thresholding_rtl_15_0                |    1 |
+| finn_design_Thresholding_rtl_14_0                |    1 |
+| finn_design_Thresholding_rtl_13_0                |    1 |
+| finn_design_Thresholding_rtl_12_0                |    1 |
+| finn_design_Thresholding_rtl_11_0                |    1 |
+| finn_design_Thresholding_rtl_10_0                |    1 |
+| finn_design_Thresholding_rtl_0_0                 |    1 |
+| finn_design_StreamingFIFO_rtl_9_0                |    1 |
+| finn_design_StreamingFIFO_rtl_99_0               |    1 |
+| finn_design_StreamingFIFO_rtl_98_0               |    1 |
+| finn_design_StreamingFIFO_rtl_97_0               |    1 |
+| finn_design_StreamingFIFO_rtl_96_0               |    1 |
+| finn_design_StreamingFIFO_rtl_95_0               |    1 |
+| finn_design_StreamingFIFO_rtl_94_0               |    1 |
+| finn_design_StreamingFIFO_rtl_93_0               |    1 |
+| finn_design_StreamingFIFO_rtl_92_0               |    1 |
+| finn_design_StreamingFIFO_rtl_91_0               |    1 |
+| finn_design_StreamingFIFO_rtl_90_0               |    1 |
+| finn_design_StreamingFIFO_rtl_8_0                |    1 |
+| finn_design_StreamingFIFO_rtl_89_0               |    1 |
+| finn_design_StreamingFIFO_rtl_88_0               |    1 |
+| finn_design_StreamingFIFO_rtl_87_0               |    1 |
+| finn_design_StreamingFIFO_rtl_86_0               |    1 |
+| finn_design_StreamingFIFO_rtl_85_0               |    1 |
+| finn_design_StreamingFIFO_rtl_84_0               |    1 |
+| finn_design_StreamingFIFO_rtl_83_0               |    1 |
+| finn_design_StreamingFIFO_rtl_82_0               |    1 |
+| finn_design_StreamingFIFO_rtl_81_0               |    1 |
+| finn_design_StreamingFIFO_rtl_80_0               |    1 |
+| finn_design_StreamingFIFO_rtl_7_0                |    1 |
+| finn_design_StreamingFIFO_rtl_79_0               |    1 |
+| finn_design_StreamingFIFO_rtl_78_0               |    1 |
+| finn_design_StreamingFIFO_rtl_77_0               |    1 |
+| finn_design_StreamingFIFO_rtl_76_0               |    1 |
+| finn_design_StreamingFIFO_rtl_75_0               |    1 |
+| finn_design_StreamingFIFO_rtl_74_0               |    1 |
+| finn_design_StreamingFIFO_rtl_73_0               |    1 |
+| finn_design_StreamingFIFO_rtl_72_0               |    1 |
+| finn_design_StreamingFIFO_rtl_71_0               |    1 |
+| finn_design_StreamingFIFO_rtl_70_0               |    1 |
+| finn_design_StreamingFIFO_rtl_6_0                |    1 |
+| finn_design_StreamingFIFO_rtl_69_0               |    1 |
+| finn_design_StreamingFIFO_rtl_68_0               |    1 |
+| finn_design_StreamingFIFO_rtl_67_0               |    1 |
+| finn_design_StreamingFIFO_rtl_66_0               |    1 |
+| finn_design_StreamingFIFO_rtl_65_0               |    1 |
+| finn_design_StreamingFIFO_rtl_64_0               |    1 |
+| finn_design_StreamingFIFO_rtl_63_0               |    1 |
+| finn_design_StreamingFIFO_rtl_62_0               |    1 |
+| finn_design_StreamingFIFO_rtl_61_0               |    1 |
+| finn_design_StreamingFIFO_rtl_60_0               |    1 |
+| finn_design_StreamingFIFO_rtl_5_0                |    1 |
+| finn_design_StreamingFIFO_rtl_59_0               |    1 |
+| finn_design_StreamingFIFO_rtl_58_0               |    1 |
+| finn_design_StreamingFIFO_rtl_57_0               |    1 |
+| finn_design_StreamingFIFO_rtl_56_0               |    1 |
+| finn_design_StreamingFIFO_rtl_55_0               |    1 |
+| finn_design_StreamingFIFO_rtl_54_0               |    1 |
+| finn_design_StreamingFIFO_rtl_53_0               |    1 |
+| finn_design_StreamingFIFO_rtl_52_0               |    1 |
+| finn_design_StreamingFIFO_rtl_51_0               |    1 |
+| finn_design_StreamingFIFO_rtl_50_0               |    1 |
+| finn_design_StreamingFIFO_rtl_4_0                |    1 |
+| finn_design_StreamingFIFO_rtl_49_0               |    1 |
+| finn_design_StreamingFIFO_rtl_48_0               |    1 |
+| finn_design_StreamingFIFO_rtl_47_0               |    1 |
+| finn_design_StreamingFIFO_rtl_46_0               |    1 |
+| finn_design_StreamingFIFO_rtl_45_0               |    1 |
+| finn_design_StreamingFIFO_rtl_44_0               |    1 |
+| finn_design_StreamingFIFO_rtl_43_0               |    1 |
+| finn_design_StreamingFIFO_rtl_42_0               |    1 |
+| finn_design_StreamingFIFO_rtl_41_0               |    1 |
+| finn_design_StreamingFIFO_rtl_40_0               |    1 |
+| finn_design_StreamingFIFO_rtl_3_0                |    1 |
+| finn_design_StreamingFIFO_rtl_39_0               |    1 |
+| finn_design_StreamingFIFO_rtl_38_0               |    1 |
+| finn_design_StreamingFIFO_rtl_37_0               |    1 |
+| finn_design_StreamingFIFO_rtl_36_0               |    1 |
+| finn_design_StreamingFIFO_rtl_35_0               |    1 |
+| finn_design_StreamingFIFO_rtl_34_0               |    1 |
+| finn_design_StreamingFIFO_rtl_33_0               |    1 |
+| finn_design_StreamingFIFO_rtl_32_0               |    1 |
+| finn_design_StreamingFIFO_rtl_31_0               |    1 |
+| finn_design_StreamingFIFO_rtl_30_0               |    1 |
+| finn_design_StreamingFIFO_rtl_2_0                |    1 |
+| finn_design_StreamingFIFO_rtl_29_0               |    1 |
+| finn_design_StreamingFIFO_rtl_28_0               |    1 |
+| finn_design_StreamingFIFO_rtl_27_0               |    1 |
+| finn_design_StreamingFIFO_rtl_26_0               |    1 |
+| finn_design_StreamingFIFO_rtl_261_0              |    1 |
+| finn_design_StreamingFIFO_rtl_260_0              |    1 |
+| finn_design_StreamingFIFO_rtl_25_0               |    1 |
+| finn_design_StreamingFIFO_rtl_259_0              |    1 |
+| finn_design_StreamingFIFO_rtl_258_0              |    1 |
+| finn_design_StreamingFIFO_rtl_257_0              |    1 |
+| finn_design_StreamingFIFO_rtl_256_0              |    1 |
+| finn_design_StreamingFIFO_rtl_255_0              |    1 |
+| finn_design_StreamingFIFO_rtl_254_0              |    1 |
+| finn_design_StreamingFIFO_rtl_253_0              |    1 |
+| finn_design_StreamingFIFO_rtl_252_0              |    1 |
+| finn_design_StreamingFIFO_rtl_251_0              |    1 |
+| finn_design_StreamingFIFO_rtl_250_0              |    1 |
+| finn_design_StreamingFIFO_rtl_24_0               |    1 |
+| finn_design_StreamingFIFO_rtl_249_0              |    1 |
+| finn_design_StreamingFIFO_rtl_248_0              |    1 |
+| finn_design_StreamingFIFO_rtl_247_0              |    1 |
+| finn_design_StreamingFIFO_rtl_246_0              |    1 |
+| finn_design_StreamingFIFO_rtl_245_0              |    1 |
+| finn_design_StreamingFIFO_rtl_244_0              |    1 |
+| finn_design_StreamingFIFO_rtl_243_0              |    1 |
+| finn_design_StreamingFIFO_rtl_242_0              |    1 |
+| finn_design_StreamingFIFO_rtl_241_0              |    1 |
+| finn_design_StreamingFIFO_rtl_240_0              |    1 |
+| finn_design_StreamingFIFO_rtl_23_0               |    1 |
+| finn_design_StreamingFIFO_rtl_239_0              |    1 |
+| finn_design_StreamingFIFO_rtl_238_0              |    1 |
+| finn_design_StreamingFIFO_rtl_237_0              |    1 |
+| finn_design_StreamingFIFO_rtl_236_0              |    1 |
+| finn_design_StreamingFIFO_rtl_235_0              |    1 |
+| finn_design_StreamingFIFO_rtl_234_0              |    1 |
+| finn_design_StreamingFIFO_rtl_233_0              |    1 |
+| finn_design_StreamingFIFO_rtl_232_0              |    1 |
+| finn_design_StreamingFIFO_rtl_231_0              |    1 |
+| finn_design_StreamingFIFO_rtl_230_0              |    1 |
+| finn_design_StreamingFIFO_rtl_22_0               |    1 |
+| finn_design_StreamingFIFO_rtl_229_0              |    1 |
+| finn_design_StreamingFIFO_rtl_228_0              |    1 |
+| finn_design_StreamingFIFO_rtl_227_0              |    1 |
+| finn_design_StreamingFIFO_rtl_226_0              |    1 |
+| finn_design_StreamingFIFO_rtl_225_0              |    1 |
+| finn_design_StreamingFIFO_rtl_224_0              |    1 |
+| finn_design_StreamingFIFO_rtl_223_0              |    1 |
+| finn_design_StreamingFIFO_rtl_222_0              |    1 |
+| finn_design_StreamingFIFO_rtl_221_0              |    1 |
+| finn_design_StreamingFIFO_rtl_220_0              |    1 |
+| finn_design_StreamingFIFO_rtl_21_0               |    1 |
+| finn_design_StreamingFIFO_rtl_219_0              |    1 |
+| finn_design_StreamingFIFO_rtl_218_0              |    1 |
+| finn_design_StreamingFIFO_rtl_217_0              |    1 |
+| finn_design_StreamingFIFO_rtl_216_0              |    1 |
+| finn_design_StreamingFIFO_rtl_215_0              |    1 |
+| finn_design_StreamingFIFO_rtl_214_0              |    1 |
+| finn_design_StreamingFIFO_rtl_213_0              |    1 |
+| finn_design_StreamingFIFO_rtl_212_0              |    1 |
+| finn_design_StreamingFIFO_rtl_211_0              |    1 |
+| finn_design_StreamingFIFO_rtl_210_0              |    1 |
+| finn_design_StreamingFIFO_rtl_20_0               |    1 |
+| finn_design_StreamingFIFO_rtl_209_0              |    1 |
+| finn_design_StreamingFIFO_rtl_208_0              |    1 |
+| finn_design_StreamingFIFO_rtl_207_0              |    1 |
+| finn_design_StreamingFIFO_rtl_206_0              |    1 |
+| finn_design_StreamingFIFO_rtl_205_0              |    1 |
+| finn_design_StreamingFIFO_rtl_204_0              |    1 |
+| finn_design_StreamingFIFO_rtl_203_0              |    1 |
+| finn_design_StreamingFIFO_rtl_202_0              |    1 |
+| finn_design_StreamingFIFO_rtl_201_0              |    1 |
+| finn_design_StreamingFIFO_rtl_200_0              |    1 |
+| finn_design_StreamingFIFO_rtl_1_0                |    1 |
+| finn_design_StreamingFIFO_rtl_19_0               |    1 |
+| finn_design_StreamingFIFO_rtl_199_0              |    1 |
+| finn_design_StreamingFIFO_rtl_198_0              |    1 |
+| finn_design_StreamingFIFO_rtl_197_0              |    1 |
+| finn_design_StreamingFIFO_rtl_196_0              |    1 |
+| finn_design_StreamingFIFO_rtl_195_0              |    1 |
+| finn_design_StreamingFIFO_rtl_194_0              |    1 |
+| finn_design_StreamingFIFO_rtl_193_0              |    1 |
+| finn_design_StreamingFIFO_rtl_192_0              |    1 |
+| finn_design_StreamingFIFO_rtl_191_0              |    1 |
+| finn_design_StreamingFIFO_rtl_190_0              |    1 |
+| finn_design_StreamingFIFO_rtl_18_0               |    1 |
+| finn_design_StreamingFIFO_rtl_189_0              |    1 |
+| finn_design_StreamingFIFO_rtl_188_0              |    1 |
+| finn_design_StreamingFIFO_rtl_187_0              |    1 |
+| finn_design_StreamingFIFO_rtl_186_0              |    1 |
+| finn_design_StreamingFIFO_rtl_185_0              |    1 |
+| finn_design_StreamingFIFO_rtl_184_0              |    1 |
+| finn_design_StreamingFIFO_rtl_183_0              |    1 |
+| finn_design_StreamingFIFO_rtl_182_0              |    1 |
+| finn_design_StreamingFIFO_rtl_181_0              |    1 |
+| finn_design_StreamingFIFO_rtl_180_0              |    1 |
+| finn_design_StreamingFIFO_rtl_17_0               |    1 |
+| finn_design_StreamingFIFO_rtl_179_0              |    1 |
+| finn_design_StreamingFIFO_rtl_178_0              |    1 |
+| finn_design_StreamingFIFO_rtl_177_0              |    1 |
+| finn_design_StreamingFIFO_rtl_176_0              |    1 |
+| finn_design_StreamingFIFO_rtl_175_0              |    1 |
+| finn_design_StreamingFIFO_rtl_174_0              |    1 |
+| finn_design_StreamingFIFO_rtl_173_0              |    1 |
+| finn_design_StreamingFIFO_rtl_172_0              |    1 |
+| finn_design_StreamingFIFO_rtl_171_0              |    1 |
+| finn_design_StreamingFIFO_rtl_170_0              |    1 |
+| finn_design_StreamingFIFO_rtl_16_0               |    1 |
+| finn_design_StreamingFIFO_rtl_169_0              |    1 |
+| finn_design_StreamingFIFO_rtl_168_0              |    1 |
+| finn_design_StreamingFIFO_rtl_167_0              |    1 |
+| finn_design_StreamingFIFO_rtl_166_0              |    1 |
+| finn_design_StreamingFIFO_rtl_165_0              |    1 |
+| finn_design_StreamingFIFO_rtl_164_0              |    1 |
+| finn_design_StreamingFIFO_rtl_163_0              |    1 |
+| finn_design_StreamingFIFO_rtl_162_0              |    1 |
+| finn_design_StreamingFIFO_rtl_161_0              |    1 |
+| finn_design_StreamingFIFO_rtl_160_0              |    1 |
+| finn_design_StreamingFIFO_rtl_15_0               |    1 |
+| finn_design_StreamingFIFO_rtl_159_0              |    1 |
+| finn_design_StreamingFIFO_rtl_158_0              |    1 |
+| finn_design_StreamingFIFO_rtl_157_0              |    1 |
+| finn_design_StreamingFIFO_rtl_156_0              |    1 |
+| finn_design_StreamingFIFO_rtl_155_0              |    1 |
+| finn_design_StreamingFIFO_rtl_154_0              |    1 |
+| finn_design_StreamingFIFO_rtl_153_0              |    1 |
+| finn_design_StreamingFIFO_rtl_152_0              |    1 |
+| finn_design_StreamingFIFO_rtl_151_0              |    1 |
+| finn_design_StreamingFIFO_rtl_150_0              |    1 |
+| finn_design_StreamingFIFO_rtl_14_0               |    1 |
+| finn_design_StreamingFIFO_rtl_149_0              |    1 |
+| finn_design_StreamingFIFO_rtl_148_0              |    1 |
+| finn_design_StreamingFIFO_rtl_147_0              |    1 |
+| finn_design_StreamingFIFO_rtl_146_0              |    1 |
+| finn_design_StreamingFIFO_rtl_145_0              |    1 |
+| finn_design_StreamingFIFO_rtl_144_0              |    1 |
+| finn_design_StreamingFIFO_rtl_143_0              |    1 |
+| finn_design_StreamingFIFO_rtl_142_0              |    1 |
+| finn_design_StreamingFIFO_rtl_141_0              |    1 |
+| finn_design_StreamingFIFO_rtl_140_0              |    1 |
+| finn_design_StreamingFIFO_rtl_13_0               |    1 |
+| finn_design_StreamingFIFO_rtl_139_0              |    1 |
+| finn_design_StreamingFIFO_rtl_138_0              |    1 |
+| finn_design_StreamingFIFO_rtl_137_0              |    1 |
+| finn_design_StreamingFIFO_rtl_136_0              |    1 |
+| finn_design_StreamingFIFO_rtl_135_0              |    1 |
+| finn_design_StreamingFIFO_rtl_134_0              |    1 |
+| finn_design_StreamingFIFO_rtl_133_0              |    1 |
+| finn_design_StreamingFIFO_rtl_132_0              |    1 |
+| finn_design_StreamingFIFO_rtl_131_0              |    1 |
+| finn_design_StreamingFIFO_rtl_130_0              |    1 |
+| finn_design_StreamingFIFO_rtl_12_0               |    1 |
+| finn_design_StreamingFIFO_rtl_129_0              |    1 |
+| finn_design_StreamingFIFO_rtl_128_0              |    1 |
+| finn_design_StreamingFIFO_rtl_127_0              |    1 |
+| finn_design_StreamingFIFO_rtl_126_0              |    1 |
+| finn_design_StreamingFIFO_rtl_125_0              |    1 |
+| finn_design_StreamingFIFO_rtl_124_0              |    1 |
+| finn_design_StreamingFIFO_rtl_123_0              |    1 |
+| finn_design_StreamingFIFO_rtl_122_0              |    1 |
+| finn_design_StreamingFIFO_rtl_121_0              |    1 |
+| finn_design_StreamingFIFO_rtl_120_0              |    1 |
+| finn_design_StreamingFIFO_rtl_11_0               |    1 |
+| finn_design_StreamingFIFO_rtl_119_0              |    1 |
+| finn_design_StreamingFIFO_rtl_118_0              |    1 |
+| finn_design_StreamingFIFO_rtl_117_0              |    1 |
+| finn_design_StreamingFIFO_rtl_116_0              |    1 |
+| finn_design_StreamingFIFO_rtl_115_0              |    1 |
+| finn_design_StreamingFIFO_rtl_114_0              |    1 |
+| finn_design_StreamingFIFO_rtl_113_0              |    1 |
+| finn_design_StreamingFIFO_rtl_112_0              |    1 |
+| finn_design_StreamingFIFO_rtl_111_0              |    1 |
+| finn_design_StreamingFIFO_rtl_110_0              |    1 |
+| finn_design_StreamingFIFO_rtl_10_0               |    1 |
+| finn_design_StreamingFIFO_rtl_109_0              |    1 |
+| finn_design_StreamingFIFO_rtl_108_0              |    1 |
+| finn_design_StreamingFIFO_rtl_107_0              |    1 |
+| finn_design_StreamingFIFO_rtl_106_0              |    1 |
+| finn_design_StreamingFIFO_rtl_105_0              |    1 |
+| finn_design_StreamingFIFO_rtl_104_0              |    1 |
+| finn_design_StreamingFIFO_rtl_103_0              |    1 |
+| finn_design_StreamingFIFO_rtl_102_0              |    1 |
+| finn_design_StreamingFIFO_rtl_101_0              |    1 |
+| finn_design_StreamingFIFO_rtl_100_0              |    1 |
+| finn_design_StreamingFIFO_rtl_0_0                |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_9_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_8_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_7_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_6_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_5_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_4_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_3_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_39_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_38_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_37_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_36_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_35_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_34_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_33_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_32_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_31_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_30_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_2_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_29_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_28_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_27_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_26_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_25_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_24_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_23_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_22_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_21_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_20_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_1_0  |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_19_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_18_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_17_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_16_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_15_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_14_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_13_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_12_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_11_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_10_0 |    1 |
+| finn_design_StreamingDataWidthConverter_rtl_0_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_9_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_8_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_7_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_6_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_5_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_4_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_3_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_2_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_1_0  |    1 |
+| finn_design_StreamingDataWidthConverter_hls_10_0 |    1 |
+| finn_design_StreamingDataWidthConverter_hls_0_0  |    1 |
+| finn_design_Pool_hls_0_0                         |    1 |
+| finn_design_OuterShuffle_hls_9_0                 |    1 |
+| finn_design_OuterShuffle_hls_8_0                 |    1 |
+| finn_design_OuterShuffle_hls_7_0                 |    1 |
+| finn_design_OuterShuffle_hls_6_0                 |    1 |
+| finn_design_OuterShuffle_hls_5_0                 |    1 |
+| finn_design_OuterShuffle_hls_4_0                 |    1 |
+| finn_design_OuterShuffle_hls_3_0                 |    1 |
+| finn_design_OuterShuffle_hls_37_0                |    1 |
+| finn_design_OuterShuffle_hls_36_0                |    1 |
+| finn_design_OuterShuffle_hls_35_0                |    1 |
+| finn_design_OuterShuffle_hls_34_0                |    1 |
+| finn_design_OuterShuffle_hls_33_0                |    1 |
+| finn_design_OuterShuffle_hls_32_0                |    1 |
+| finn_design_OuterShuffle_hls_31_0                |    1 |
+| finn_design_OuterShuffle_hls_30_0                |    1 |
+| finn_design_OuterShuffle_hls_2_0                 |    1 |
+| finn_design_OuterShuffle_hls_29_0                |    1 |
+| finn_design_OuterShuffle_hls_28_0                |    1 |
+| finn_design_OuterShuffle_hls_27_0                |    1 |
+| finn_design_OuterShuffle_hls_26_0                |    1 |
+| finn_design_OuterShuffle_hls_25_0                |    1 |
+| finn_design_OuterShuffle_hls_24_0                |    1 |
+| finn_design_OuterShuffle_hls_23_0                |    1 |
+| finn_design_OuterShuffle_hls_22_0                |    1 |
+| finn_design_OuterShuffle_hls_21_0                |    1 |
+| finn_design_OuterShuffle_hls_20_0                |    1 |
+| finn_design_OuterShuffle_hls_1_0                 |    1 |
+| finn_design_OuterShuffle_hls_19_0                |    1 |
+| finn_design_OuterShuffle_hls_18_0                |    1 |
+| finn_design_OuterShuffle_hls_17_0                |    1 |
+| finn_design_OuterShuffle_hls_16_0                |    1 |
+| finn_design_OuterShuffle_hls_15_0                |    1 |
+| finn_design_OuterShuffle_hls_14_0                |    1 |
+| finn_design_OuterShuffle_hls_13_0                |    1 |
+| finn_design_OuterShuffle_hls_12_0                |    1 |
+| finn_design_OuterShuffle_hls_11_0                |    1 |
+| finn_design_OuterShuffle_hls_10_0                |    1 |
+| finn_design_OuterShuffle_hls_0_0                 |    1 |
+| finn_design_MVAU_rtl_9_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_9_0                         |    1 |
+| finn_design_MVAU_rtl_8_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_8_0                         |    1 |
+| finn_design_MVAU_rtl_7_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_7_0                         |    1 |
+| finn_design_MVAU_rtl_6_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_6_0                         |    1 |
+| finn_design_MVAU_rtl_5_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_5_0                         |    1 |
+| finn_design_MVAU_rtl_4_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_4_0                         |    1 |
+| finn_design_MVAU_rtl_3_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_3_0                         |    1 |
+| finn_design_MVAU_rtl_2_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_2_0                         |    1 |
+| finn_design_MVAU_rtl_1_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_1_0                         |    1 |
+| finn_design_MVAU_rtl_12_wstrm_0                  |    1 |
+| finn_design_MVAU_rtl_12_0                        |    1 |
+| finn_design_MVAU_rtl_11_wstrm_0                  |    1 |
+| finn_design_MVAU_rtl_11_0                        |    1 |
+| finn_design_MVAU_rtl_10_wstrm_0                  |    1 |
+| finn_design_MVAU_rtl_10_0                        |    1 |
+| finn_design_MVAU_rtl_0_wstrm_0                   |    1 |
+| finn_design_MVAU_rtl_0_0                         |    1 |
+| finn_design_MVAU_hls_7_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_7_0                         |    1 |
+| finn_design_MVAU_hls_6_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_6_0                         |    1 |
+| finn_design_MVAU_hls_5_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_5_0                         |    1 |
+| finn_design_MVAU_hls_4_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_4_0                         |    1 |
+| finn_design_MVAU_hls_3_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_3_0                         |    1 |
+| finn_design_MVAU_hls_2_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_2_0                         |    1 |
+| finn_design_MVAU_hls_1_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_1_0                         |    1 |
+| finn_design_MVAU_hls_0_wstrm_0                   |    1 |
+| finn_design_MVAU_hls_0_0                         |    1 |
+| finn_design_InnerShuffle_rtl_9_0                 |    1 |
+| finn_design_InnerShuffle_rtl_8_0                 |    1 |
+| finn_design_InnerShuffle_rtl_7_0                 |    1 |
+| finn_design_InnerShuffle_rtl_6_0                 |    1 |
+| finn_design_InnerShuffle_rtl_5_0                 |    1 |
+| finn_design_InnerShuffle_rtl_4_0                 |    1 |
+| finn_design_InnerShuffle_rtl_3_0                 |    1 |
+| finn_design_InnerShuffle_rtl_37_0                |    1 |
+| finn_design_InnerShuffle_rtl_36_0                |    1 |
+| finn_design_InnerShuffle_rtl_35_0                |    1 |
+| finn_design_InnerShuffle_rtl_34_0                |    1 |
+| finn_design_InnerShuffle_rtl_33_0                |    1 |
+| finn_design_InnerShuffle_rtl_32_0                |    1 |
+| finn_design_InnerShuffle_rtl_31_0                |    1 |
+| finn_design_InnerShuffle_rtl_30_0                |    1 |
+| finn_design_InnerShuffle_rtl_2_0                 |    1 |
+| finn_design_InnerShuffle_rtl_29_0                |    1 |
+| finn_design_InnerShuffle_rtl_28_0                |    1 |
+| finn_design_InnerShuffle_rtl_27_0                |    1 |
+| finn_design_InnerShuffle_rtl_26_0                |    1 |
+| finn_design_InnerShuffle_rtl_25_0                |    1 |
+| finn_design_InnerShuffle_rtl_24_0                |    1 |
+| finn_design_InnerShuffle_rtl_23_0                |    1 |
+| finn_design_InnerShuffle_rtl_22_0                |    1 |
+| finn_design_InnerShuffle_rtl_21_0                |    1 |
+| finn_design_InnerShuffle_rtl_20_0                |    1 |
+| finn_design_InnerShuffle_rtl_1_0                 |    1 |
+| finn_design_InnerShuffle_rtl_19_0                |    1 |
+| finn_design_InnerShuffle_rtl_18_0                |    1 |
+| finn_design_InnerShuffle_rtl_17_0                |    1 |
+| finn_design_InnerShuffle_rtl_16_0                |    1 |
+| finn_design_InnerShuffle_rtl_15_0                |    1 |
+| finn_design_InnerShuffle_rtl_14_0                |    1 |
+| finn_design_InnerShuffle_rtl_13_0                |    1 |
+| finn_design_InnerShuffle_rtl_12_0                |    1 |
+| finn_design_InnerShuffle_rtl_11_0                |    1 |
+| finn_design_InnerShuffle_rtl_10_0                |    1 |
+| finn_design_InnerShuffle_rtl_0_0                 |    1 |
+| finn_design_FMPadding_rtl_9_0                    |    1 |
+| finn_design_FMPadding_rtl_8_0                    |    1 |
+| finn_design_FMPadding_rtl_7_0                    |    1 |
+| finn_design_FMPadding_rtl_6_0                    |    1 |
+| finn_design_FMPadding_rtl_5_0                    |    1 |
+| finn_design_FMPadding_rtl_4_0                    |    1 |
+| finn_design_FMPadding_rtl_3_0                    |    1 |
+| finn_design_FMPadding_rtl_2_0                    |    1 |
+| finn_design_FMPadding_rtl_1_0                    |    1 |
+| finn_design_FMPadding_rtl_16_0                   |    1 |
+| finn_design_FMPadding_rtl_15_0                   |    1 |
+| finn_design_FMPadding_rtl_14_0                   |    1 |
+| finn_design_FMPadding_rtl_13_0                   |    1 |
+| finn_design_FMPadding_rtl_12_0                   |    1 |
+| finn_design_FMPadding_rtl_11_0                   |    1 |
+| finn_design_FMPadding_rtl_10_0                   |    1 |
+| finn_design_FMPadding_rtl_0_0                    |    1 |
+| finn_design_ElementwiseMul_hls_9_0               |    1 |
+| finn_design_ElementwiseMul_hls_8_0               |    1 |
+| finn_design_ElementwiseMul_hls_7_0               |    1 |
+| finn_design_ElementwiseMul_hls_6_0               |    1 |
+| finn_design_ElementwiseMul_hls_5_0               |    1 |
+| finn_design_ElementwiseMul_hls_4_0               |    1 |
+| finn_design_ElementwiseMul_hls_3_0               |    1 |
+| finn_design_ElementwiseMul_hls_2_0               |    1 |
+| finn_design_ElementwiseMul_hls_28_0              |    1 |
+| finn_design_ElementwiseMul_hls_27_0              |    1 |
+| finn_design_ElementwiseMul_hls_26_0              |    1 |
+| finn_design_ElementwiseMul_hls_25_0              |    1 |
+| finn_design_ElementwiseMul_hls_24_0              |    1 |
+| finn_design_ElementwiseMul_hls_23_0              |    1 |
+| finn_design_ElementwiseMul_hls_22_0              |    1 |
+| finn_design_ElementwiseMul_hls_21_0              |    1 |
+| finn_design_ElementwiseMul_hls_20_0              |    1 |
+| finn_design_ElementwiseMul_hls_1_0               |    1 |
+| finn_design_ElementwiseMul_hls_19_0              |    1 |
+| finn_design_ElementwiseMul_hls_18_0              |    1 |
+| finn_design_ElementwiseMul_hls_17_0              |    1 |
+| finn_design_ElementwiseMul_hls_16_0              |    1 |
+| finn_design_ElementwiseMul_hls_15_0              |    1 |
+| finn_design_ElementwiseMul_hls_14_0              |    1 |
+| finn_design_ElementwiseMul_hls_13_0              |    1 |
+| finn_design_ElementwiseMul_hls_12_0              |    1 |
+| finn_design_ElementwiseMul_hls_11_0              |    1 |
+| finn_design_ElementwiseMul_hls_10_0              |    1 |
+| finn_design_ElementwiseMul_hls_0_0               |    1 |
+| finn_design_ElementwiseAdd_hls_8_0               |    1 |
+| finn_design_ElementwiseAdd_hls_7_0               |    1 |
+| finn_design_ElementwiseAdd_hls_6_0               |    1 |
+| finn_design_ElementwiseAdd_hls_5_0               |    1 |
+| finn_design_ElementwiseAdd_hls_4_0               |    1 |
+| finn_design_ElementwiseAdd_hls_3_0               |    1 |
+| finn_design_ElementwiseAdd_hls_2_0               |    1 |
+| finn_design_ElementwiseAdd_hls_1_0               |    1 |
+| finn_design_ElementwiseAdd_hls_0_0               |    1 |
+| finn_design_DuplicateStreams_hls_7_0             |    1 |
+| finn_design_DuplicateStreams_hls_6_0             |    1 |
+| finn_design_DuplicateStreams_hls_5_0             |    1 |
+| finn_design_DuplicateStreams_hls_4_0             |    1 |
+| finn_design_DuplicateStreams_hls_3_0             |    1 |
+| finn_design_DuplicateStreams_hls_2_0             |    1 |
+| finn_design_DuplicateStreams_hls_1_0             |    1 |
+| finn_design_DuplicateStreams_hls_0_0             |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_9_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_8_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_7_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_6_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_5_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_4_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_3_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_2_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_20_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_1_0    |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_19_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_18_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_17_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_16_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_15_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_14_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_13_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_12_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_11_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_10_0   |    1 |
+| finn_design_ConvolutionInputGenerator_rtl_0_0    |    1 |
++--------------------------------------------------+------+
+
+
+12. SLR Connectivity
+--------------------
+
++----------------------------------+------+-------+-----------+-------+
+|                                  | Used | Fixed | Available | Util% |
++----------------------------------+------+-------+-----------+-------+
+| SLR3 <-> SLR2                    |    8 |       |     23040 |  0.03 |
+|   SLR2 -> SLR3                   |    3 |       |           |  0.01 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR3 -> SLR2                   |    5 |       |           |  0.02 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+| SLR2 <-> SLR1                    |   31 |       |     23040 |  0.13 |
+|   SLR1 -> SLR2                   |   10 |       |           |  0.04 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR2 -> SLR1                   |   21 |       |           |  0.09 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+| SLR1 <-> SLR0                    |  131 |       |     23040 |  0.57 |
+|   SLR0 -> SLR1                   |   98 |       |           |  0.43 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR1 -> SLR0                   |   33 |       |           |  0.14 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
++----------------------------------+------+-------+-----------+-------+
+| Total SLLs Used                  |  170 |       |           |       |
++----------------------------------+------+-------+-----------+-------+
+
+
+13. SLR Connectivity Matrix
+---------------------------
+
++-----------+------+------+------+------+
+| FROM \ TO | SLR3 | SLR2 | SLR1 | SLR0 |
++-----------+------+------+------+------+
+| SLR3      |    0 |    5 |    0 |    0 |
+| SLR2      |    1 |    0 |   21 |    0 |
+| SLR1      |    0 |    8 |    0 |   33 |
+| SLR0      |    2 |    0 |   96 |    0 |
++-----------+------+------+------+------+
+
+
+14. SLR CLB Logic and Dedicated Block Utilization
+-------------------------------------------------
+
++----------------------------+-------+-------+--------+--------+--------+--------+--------+--------+
+|          Site Type         |  SLR0 |  SLR1 |  SLR2  |  SLR3  | SLR0 % | SLR1 % | SLR2 % | SLR3 % |
++----------------------------+-------+-------+--------+--------+--------+--------+--------+--------+
+| CLB                        | 14580 | 20462 |  26178 |  26947 |  27.00 |  37.89 |  48.48 |  49.90 |
+|   CLBL                     |  7666 | 11077 |  13665 |  14173 |  26.18 |  37.83 |  46.67 |  48.41 |
+|   CLBM                     |  6914 |  9385 |  12513 |  12774 |  27.97 |  37.97 |  50.62 |  51.67 |
+| CLB LUTs                   | 52725 | 79277 | 114647 | 138117 |  12.20 |  18.35 |  26.54 |  31.97 |
+|   LUT as Logic             | 46636 | 73989 | 100671 | 124236 |  10.80 |  17.13 |  23.30 |  28.76 |
+|     using O5 output only   |   147 |   180 |    389 |    431 |   0.03 |   0.04 |   0.09 |   0.10 |
+|     using O6 output only   | 34586 | 56795 |  77562 |  95117 |   8.01 |  13.15 |  17.95 |  22.02 |
+|     using O5 and O6        | 11903 | 17014 |  22720 |  28688 |   2.76 |   3.94 |   5.26 |   6.64 |
+|   LUT as Memory            |  6089 |  5288 |  13976 |  13881 |   3.08 |   2.67 |   7.07 |   7.02 |
+|     LUT as Distributed RAM |  2944 |  1632 |   4148 |   2930 |   1.49 |   0.83 |   2.10 |   1.48 |
+|       using O6 output only |  2944 |  1612 |   4128 |   2786 |   1.49 |   0.82 |   2.09 |   1.41 |
+|       using O5 and O6      |     0 |    20 |     20 |    144 |   0.00 |   0.01 |   0.01 |   0.07 |
+|     LUT as Shift Register  |  3145 |  3656 |   9828 |  10951 |   1.59 |   1.85 |   4.97 |   5.54 |
+|       using O6 output only |   218 |   213 |    451 |    598 |   0.11 |   0.11 |   0.23 |   0.30 |
+|       using O5 and O6      |  2927 |  3443 |   9377 |  10353 |   1.48 |   1.74 |   4.74 |   5.24 |
+| CLB Registers              | 62043 | 75012 | 125716 | 128707 |   7.18 |   8.68 |  14.55 |  14.90 |
+| CARRY8                     |  2407 |  3596 |   6669 |   7954 |   4.46 |   6.66 |  12.35 |  14.73 |
+| F7 Muxes                   |  6174 | 10594 |   9105 |  10755 |   2.86 |   4.90 |   4.22 |   4.98 |
+| F8 Muxes                   |  2803 |  4696 |   3892 |   4586 |   2.60 |   4.35 |   3.60 |   4.25 |
+| F9 Muxes                   |     0 |     0 |      0 |      0 |   0.00 |   0.00 |   0.00 |   0.00 |
+| Block RAM Tile             |   468 |   451 |    463 |  432.5 |  69.64 |  67.11 |  68.90 |  64.36 |
+|   RAMB36/FIFO              |   464 |   444 |    448 |    414 |  69.05 |  66.07 |  66.67 |  61.61 |
+|   RAMB18                   |     8 |    14 |     30 |     37 |   0.60 |   1.04 |   2.23 |   2.75 |
+| URAM                       |     9 |    14 |     41 |    145 |   2.81 |   4.38 |  12.81 |  45.31 |
+| DSPs                       |   122 |    66 |    471 |    431 |   3.97 |   2.15 |  15.33 |  14.03 |
+| Unique Control Sets        |  1265 |  1487 |   1715 |   1403 |   1.17 |   1.38 |   1.59 |   1.30 |
++----------------------------+-------+-------+--------+--------+--------+--------+--------+--------+
+* Note: Available Control Sets based on CLB Registers / 8
+
+
+15. SLR IO Utilization
+----------------------
+
++-----------+-----------+---------+------------+----------+------------+----------+-----+
+| SLR Index | Used IOBs | (%)IOBs | Used IPADs | (%)IPADs | Used OPADs | (%)OPADs | GTs |
++-----------+-----------+---------+------------+----------+------------+----------+-----+
+| SLR3      |         0 |    0.00 |          0 |     0.00 |          0 |     0.00 |   0 |
+| SLR2      |         0 |    0.00 |          0 |     0.00 |          0 |     0.00 |   0 |
+| SLR1      |         0 |    0.00 |          0 |     0.00 |          0 |     0.00 |   0 |
+| SLR0      |         0 |    0.00 |          0 |     0.00 |          0 |     0.00 |   0 |
++-----------+-----------+---------+------------+----------+------------+----------+-----+
+| Total     |         0 |         |          0 |          |          0 |          |   0 |
++-----------+-----------+---------+------------+----------+------------+----------+-----+
+
+

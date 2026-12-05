@@ -1,0 +1,14 @@
+Synthesis finished with 0 errors, 0 critical warnings and 10 warnings.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:34:11 ; elapsed = 00:51:51 . Memory (MB): peak = 13316.266 ; gain = 11384.332 ; free physical = 75 ; free virtual = 16012
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+report_power completed successfully
+report_power: Time (s): cpu = 00:04:04 ; elapsed = 00:03:17 . Memory (MB): peak = 15037.898 ; gain = 512.012 ; free physical = 99 ; free virtual = 17449
+INFERRED_URAM_PRIMITIVES 57
+place_design completed successfully
+place_design: Time (s): cpu = 01:11:29 ; elapsed = 02:07:42 . Memory (MB): peak = 21835.652 ; gain = 4814.406 ; free physical = 84 ; free virtual = 10899
+route_design completed successfully
+route_design: Time (s): cpu = 00:55:36 ; elapsed = 01:06:30 . Memory (MB): peak = 21835.652 ; gain = 0.000 ; free physical = 79 ; free virtual = 10973
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+report_power completed successfully
+report_power: Time (s): cpu = 00:05:35 ; elapsed = 00:06:48 . Memory (MB): peak = 21843.652 ; gain = 0.000 ; free physical = 85 ; free virtual = 10944

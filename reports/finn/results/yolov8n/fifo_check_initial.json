@@ -1,0 +1,20 @@
+{
+  "status": "exceeds_estimated_capacity",
+  "partition_sha256": "738ffaed40f26dc88baf6c3e74f627d33a4281fc2057720cde0188db979a760e",
+  "estimated_resources": {
+    "BRAM_18K": 4637,
+    "URAM": 5902,
+    "LUT": 493213,
+    "DSP": 2389
+  },
+  "capacity": {
+    "BRAM_18K": 5376,
+    "URAM": 1280,
+    "LUT": 1728000,
+    "DSP": 12288
+  },
+  "measured_hls_reports": 532,
+  "exceeded": [
+    "URAM"
+  ]
+}

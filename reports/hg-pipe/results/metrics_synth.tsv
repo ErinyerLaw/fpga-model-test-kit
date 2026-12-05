@@ -1,0 +1,6 @@
+metric	value
+stage	synth
+vivado_version	2026.1
+part	xcu250-figd2104-2-e
+target_clock_ns	10
+worst_setup_slack_ns	5.224

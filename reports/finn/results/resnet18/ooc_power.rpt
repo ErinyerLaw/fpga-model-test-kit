@@ -1,0 +1,705 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date             : Thu Dec  3 03:37:21 2026
+| Host             : Raven running 64-bit Ubuntu 24.04.5 LTS
+| Command          : report_power -file ooc_power.rpt
+| Design           : finn_design_wrapper
+| Device           : xcu250-figd2104-2-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 10.090       |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 6.970        |
+| Device Static (W)        | 3.121        |
+| Effective TJA (C/W)      | 0.5          |
+| Max Ambient (C)          | 94.7         |
+| Junction Temperature (C) | 30.3         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     1.169 |        3 |       --- |             --- |
+| CLB Logic                |     1.934 |   966312 |       --- |             --- |
+|   LUT as Logic           |     1.347 |   345532 |   1728000 |           20.00 |
+|   LUT as Shift Register  |     0.322 |    27580 |    791040 |            3.49 |
+|   Register               |     0.153 |   391478 |   3456000 |           11.33 |
+|   CARRY8                 |     0.088 |    20626 |    216000 |            9.55 |
+|   LUT as Distributed RAM |     0.025 |    11654 |    791040 |            1.47 |
+|   BUFG                   |    <0.001 |       68 |       128 |           53.13 |
+|   Others                 |     0.000 |    10160 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |    52605 |   1728000 |            3.04 |
+| Signals                  |     1.659 |   771385 |       --- |             --- |
+| Block RAM                |     1.506 |   1814.5 |      2688 |           67.50 |
+| URAM                     |     0.307 |      209 |      1280 |           16.33 |
+| DSPs                     |     0.393 |     1090 |     12288 |            8.87 |
+| Static Power             |     3.121 |          |           |                 |
+| Total                    |    10.090 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint           |       0.850 |     9.474 |       8.113 |      1.360 |       NA    | Unspecified | NA         |
+| Vccint_io        |       0.850 |     0.145 |       0.000 |      0.145 |       NA    | Unspecified | NA         |
+| Vccbram          |       0.850 |     0.114 |       0.086 |      0.028 |       NA    | Unspecified | NA         |
+| Vccaux           |       1.800 |     0.874 |       0.000 |      0.874 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.104 |       0.000 |      0.104 |       NA    | Unspecified | NA         |
+| Vcco33           |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15           |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135          |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12           |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10           |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc           |       1.800 |     0.032 |       0.000 |      0.032 |       NA    | Unspecified | NA         |
+| VMGTAVCC (GTY)   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTAVTT (GTY)   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTVCCAUX (GTY) |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 0.5                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 0.7                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++--------+--------+-----------------+
+| Clock  | Domain | Constraint (ns) |
++--------+--------+-----------------+
+| ap_clk | ap_clk |            10.0 |
++--------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++----------------------------------------+-----------+
+| Name                                   | Power (W) |
++----------------------------------------+-----------+
+| finn_design_wrapper                    |     6.970 |
+|   finn_design_i                        |     6.970 |
+|     ConvolutionInputGenerator_rtl_0    |     0.002 |
+|       inst                             |     0.002 |
+|     ConvolutionInputGenerator_rtl_1    |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_11   |     0.007 |
+|       inst                             |     0.007 |
+|     ConvolutionInputGenerator_rtl_12   |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_13   |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_14   |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_16   |     0.007 |
+|       inst                             |     0.007 |
+|     ConvolutionInputGenerator_rtl_17   |     0.008 |
+|       inst                             |     0.008 |
+|     ConvolutionInputGenerator_rtl_18   |     0.008 |
+|       inst                             |     0.008 |
+|     ConvolutionInputGenerator_rtl_19   |     0.008 |
+|       inst                             |     0.008 |
+|     ConvolutionInputGenerator_rtl_2    |     0.004 |
+|       inst                             |     0.004 |
+|     ConvolutionInputGenerator_rtl_20   |     0.007 |
+|       inst                             |     0.007 |
+|     ConvolutionInputGenerator_rtl_3    |     0.004 |
+|       inst                             |     0.004 |
+|     ConvolutionInputGenerator_rtl_4    |     0.004 |
+|       inst                             |     0.004 |
+|     ConvolutionInputGenerator_rtl_6    |     0.006 |
+|       inst                             |     0.006 |
+|     ConvolutionInputGenerator_rtl_7    |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_8    |     0.005 |
+|       inst                             |     0.005 |
+|     ConvolutionInputGenerator_rtl_9    |     0.005 |
+|       inst                             |     0.005 |
+|     ElementwiseAdd_hls_0               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseAdd_hls_1               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseAdd_hls_2               |     0.001 |
+|       inst                             |     0.001 |
+|     ElementwiseAdd_hls_3               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseAdd_hls_4               |     0.001 |
+|       inst                             |     0.001 |
+|     ElementwiseAdd_hls_5               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseAdd_hls_6               |     0.001 |
+|       inst                             |     0.001 |
+|     ElementwiseAdd_hls_7               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseAdd_hls_8               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_0               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_1               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_10              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_11              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_12              |     0.004 |
+|       inst                             |     0.004 |
+|     ElementwiseMul_hls_13              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_14              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_15              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_16              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_17              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_18              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_19              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_2               |     0.004 |
+|       inst                             |     0.004 |
+|     ElementwiseMul_hls_20              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_21              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_22              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_23              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_24              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_25              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_26              |     0.004 |
+|       inst                             |     0.004 |
+|     ElementwiseMul_hls_27              |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_28              |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_3               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_4               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_5               |     0.004 |
+|       inst                             |     0.004 |
+|     ElementwiseMul_hls_6               |     0.002 |
+|       inst                             |     0.002 |
+|     ElementwiseMul_hls_7               |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_8               |     0.003 |
+|       inst                             |     0.003 |
+|     ElementwiseMul_hls_9               |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_0                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_1                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_10                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_11                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_12                |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_13                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_14                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_15                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_16                |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_17                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_18                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_19                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_2                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_20                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_21                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_22                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_23                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_24                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_25                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_26                |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_27                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_28                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_29                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_3                 |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_30                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_31                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_32                |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_33                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_34                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_35                |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_36                |     0.002 |
+|       inst                             |     0.002 |
+|     InnerShuffle_rtl_37                |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_4                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_5                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_6                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_7                 |     0.005 |
+|       inst                             |     0.005 |
+|     InnerShuffle_rtl_8                 |     0.001 |
+|       inst                             |     0.001 |
+|     InnerShuffle_rtl_9                 |     0.001 |
+|       inst                             |     0.001 |
+|     MVAU_hls_0                         |     0.336 |
+|       MVAU_hls_0                       |     0.182 |
+|       MVAU_hls_0_wstrm                 |     0.154 |
+|     MVAU_hls_1                         |     0.343 |
+|       MVAU_hls_1                       |     0.191 |
+|       MVAU_hls_1_wstrm                 |     0.152 |
+|     MVAU_hls_2                         |     0.351 |
+|       MVAU_hls_2                       |     0.198 |
+|       MVAU_hls_2_wstrm                 |     0.153 |
+|     MVAU_hls_3                         |     0.350 |
+|       MVAU_hls_3                       |     0.197 |
+|       MVAU_hls_3_wstrm                 |     0.153 |
+|     MVAU_hls_4                         |     0.392 |
+|       MVAU_hls_4                       |     0.243 |
+|       MVAU_hls_4_wstrm                 |     0.149 |
+|     MVAU_hls_5                         |     0.360 |
+|       MVAU_hls_5                       |     0.210 |
+|       MVAU_hls_5_wstrm                 |     0.150 |
+|     MVAU_hls_6                         |     0.544 |
+|       MVAU_hls_6                       |     0.390 |
+|       MVAU_hls_6_wstrm                 |     0.154 |
+|     MVAU_hls_7                         |     0.360 |
+|       MVAU_hls_7                       |     0.207 |
+|       MVAU_hls_7_wstrm                 |     0.153 |
+|     MVAU_rtl_0                         |     0.023 |
+|       MVAU_rtl_0                       |     0.015 |
+|       MVAU_rtl_0_wstrm                 |     0.008 |
+|     MVAU_rtl_1                         |     0.380 |
+|       MVAU_rtl_1                       |     0.225 |
+|       MVAU_rtl_1_wstrm                 |     0.156 |
+|     MVAU_rtl_10                        |     0.215 |
+|       MVAU_rtl_10                      |     0.137 |
+|       MVAU_rtl_10_wstrm                |     0.078 |
+|     MVAU_rtl_11                        |     0.425 |
+|       MVAU_rtl_11                      |     0.269 |
+|       MVAU_rtl_11_wstrm                |     0.156 |
+|     MVAU_rtl_12                        |     0.003 |
+|       MVAU_rtl_12                      |     0.002 |
+|       MVAU_rtl_12_wstrm                |     0.002 |
+|     MVAU_rtl_2                         |     0.375 |
+|       MVAU_rtl_2                       |     0.222 |
+|       MVAU_rtl_2_wstrm                 |     0.153 |
+|     MVAU_rtl_3                         |     0.023 |
+|       MVAU_rtl_3                       |     0.015 |
+|       MVAU_rtl_3_wstrm                 |     0.009 |
+|     MVAU_rtl_4                         |     0.192 |
+|       MVAU_rtl_4                       |     0.114 |
+|       MVAU_rtl_4_wstrm                 |     0.079 |
+|     MVAU_rtl_5                         |     0.381 |
+|       MVAU_rtl_5                       |     0.224 |
+|       MVAU_rtl_5_wstrm                 |     0.157 |
+|     MVAU_rtl_6                         |     0.025 |
+|       MVAU_rtl_6                       |     0.016 |
+|       MVAU_rtl_6_wstrm                 |     0.009 |
+|     MVAU_rtl_7                         |     0.230 |
+|       MVAU_rtl_7                       |     0.153 |
+|       MVAU_rtl_7_wstrm                 |     0.077 |
+|     MVAU_rtl_8                         |     0.468 |
+|       MVAU_rtl_8                       |     0.314 |
+|       MVAU_rtl_8_wstrm                 |     0.154 |
+|     MVAU_rtl_9                         |     0.026 |
+|       MVAU_rtl_9                       |     0.017 |
+|       MVAU_rtl_9_wstrm                 |     0.010 |
+|     OuterShuffle_hls_0                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_1                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_10                |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_11                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_12                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_13                |     0.013 |
+|       inst                             |     0.013 |
+|     OuterShuffle_hls_14                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_15                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_16                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_17                |     0.013 |
+|       inst                             |     0.013 |
+|     OuterShuffle_hls_18                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_19                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_2                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_20                |     0.004 |
+|       inst                             |     0.004 |
+|     OuterShuffle_hls_21                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_22                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_23                |     0.009 |
+|       inst                             |     0.009 |
+|     OuterShuffle_hls_24                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_25                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_26                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_27                |     0.009 |
+|       inst                             |     0.009 |
+|     OuterShuffle_hls_28                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_29                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_3                 |     0.022 |
+|       inst                             |     0.022 |
+|     OuterShuffle_hls_30                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_31                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_32                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_33                |     0.007 |
+|       inst                             |     0.007 |
+|     OuterShuffle_hls_34                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_35                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_36                |     0.003 |
+|       inst                             |     0.003 |
+|     OuterShuffle_hls_37                |     0.007 |
+|       inst                             |     0.007 |
+|     OuterShuffle_hls_4                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_5                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_6                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_7                 |     0.021 |
+|       inst                             |     0.021 |
+|     OuterShuffle_hls_8                 |     0.005 |
+|       inst                             |     0.005 |
+|     OuterShuffle_hls_9                 |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingDataWidthConverter_hls_0  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_hls_1  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_hls_10 |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_hls_2  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_hls_3  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_hls_4  |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_hls_5  |     0.003 |
+|       inst                             |     0.003 |
+|     StreamingDataWidthConverter_hls_6  |     0.003 |
+|       inst                             |     0.003 |
+|     StreamingDataWidthConverter_hls_7  |     0.003 |
+|       inst                             |     0.003 |
+|     StreamingDataWidthConverter_hls_8  |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_hls_9  |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_rtl_1  |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingDataWidthConverter_rtl_13 |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_rtl_17 |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_rtl_19 |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingDataWidthConverter_rtl_23 |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_rtl_27 |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingDataWidthConverter_rtl_29 |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingDataWidthConverter_rtl_3  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_rtl_33 |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_rtl_37 |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_rtl_39 |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingDataWidthConverter_rtl_5  |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingDataWidthConverter_rtl_7  |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingDataWidthConverter_rtl_9  |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_0                |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingFIFO_rtl_1                |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_106              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_107              |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_110              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_113              |     0.008 |
+|       inst                             |     0.008 |
+|     StreamingFIFO_rtl_118              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_12               |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_121              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_126              |     0.012 |
+|       inst                             |     0.012 |
+|     StreamingFIFO_rtl_13               |     0.034 |
+|       inst                             |     0.034 |
+|     StreamingFIFO_rtl_134              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_135              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_138              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_14               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_142              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_145              |     0.004 |
+|       inst                             |     0.004 |
+|     StreamingFIFO_rtl_154              |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingFIFO_rtl_155              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_157              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_158              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_163              |     0.008 |
+|       inst                             |     0.008 |
+|     StreamingFIFO_rtl_171              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_172              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_175              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_177              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_178              |     0.008 |
+|       inst                             |     0.008 |
+|     StreamingFIFO_rtl_183              |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingFIFO_rtl_185              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_186              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_19               |     0.011 |
+|       inst                             |     0.011 |
+|     StreamingFIFO_rtl_191              |     0.008 |
+|       inst                             |     0.008 |
+|     StreamingFIFO_rtl_199              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_200              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_203              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_205              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_207              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_210              |     0.004 |
+|       inst                             |     0.004 |
+|     StreamingFIFO_rtl_218              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_219              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_221              |     0.003 |
+|       inst                             |     0.003 |
+|     StreamingFIFO_rtl_222              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_227              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_235              |     0.004 |
+|       inst                             |     0.004 |
+|     StreamingFIFO_rtl_236              |     0.005 |
+|       inst                             |     0.005 |
+|     StreamingFIFO_rtl_237              |     0.001 |
+|       inst                             |     0.001 |
+|     StreamingFIFO_rtl_238              |     0.009 |
+|       inst                             |     0.009 |
+|     StreamingFIFO_rtl_240              |     0.003 |
+|       inst                             |     0.003 |
+|     StreamingFIFO_rtl_241              |     0.011 |
+|       inst                             |     0.011 |
+|     StreamingFIFO_rtl_245              |     0.006 |
+|       inst                             |     0.006 |
+|     StreamingFIFO_rtl_247              |     0.004 |
+|       inst                             |     0.004 |
+|     StreamingFIFO_rtl_248              |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_253              |     0.007 |
+|       inst                             |     0.007 |
+|     StreamingFIFO_rtl_27               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_28               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_29               |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_3                |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_32               |     0.017 |
+|       inst                             |     0.017 |
+|     StreamingFIFO_rtl_4                |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_40               |     0.009 |
+|       inst                             |     0.009 |
+|     StreamingFIFO_rtl_41               |     0.018 |
+|       inst                             |     0.018 |
+|     StreamingFIFO_rtl_47               |     0.011 |
+|       inst                             |     0.011 |
+|     StreamingFIFO_rtl_55               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_56               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_60               |     0.017 |
+|       inst                             |     0.017 |
+|     StreamingFIFO_rtl_68               |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_69               |     0.009 |
+|       inst                             |     0.009 |
+|     StreamingFIFO_rtl_7                |     0.009 |
+|       inst                             |     0.009 |
+|     StreamingFIFO_rtl_8                |     0.010 |
+|       inst                             |     0.010 |
+|     StreamingFIFO_rtl_80               |     0.004 |
+|       inst                             |     0.004 |
+|     StreamingFIFO_rtl_89               |     0.008 |
+|       inst                             |     0.008 |
+|     StreamingFIFO_rtl_90               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_93               |     0.002 |
+|       inst                             |     0.002 |
+|     StreamingFIFO_rtl_98               |     0.012 |
+|       inst                             |     0.012 |
+|     Thresholding_rtl_0                 |     0.005 |
+|       inst                             |     0.004 |
+|     Thresholding_rtl_1                 |     0.005 |
+|       inst                             |     0.005 |
+|     Thresholding_rtl_10                |     0.006 |
+|       inst                             |     0.005 |
+|     Thresholding_rtl_11                |     0.005 |
+|       inst                             |     0.005 |
+|     Thresholding_rtl_13                |     0.006 |
+|       inst                             |     0.006 |
+|     Thresholding_rtl_15                |     0.008 |
+|       inst                             |     0.008 |
+|     Thresholding_rtl_16                |     0.008 |
+|       inst                             |     0.008 |
+|     Thresholding_rtl_18                |     0.008 |
+|       inst                             |     0.008 |
+|     Thresholding_rtl_3                 |     0.005 |
+|       inst                             |     0.005 |
+|     Thresholding_rtl_5                 |     0.005 |
+|       inst                             |     0.005 |
+|     Thresholding_rtl_6                 |     0.004 |
+|       inst                             |     0.004 |
+|     Thresholding_rtl_8                 |     0.005 |
+|       inst                             |     0.005 |
++----------------------------------------+-----------+
+
+

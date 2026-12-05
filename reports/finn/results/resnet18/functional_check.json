@@ -1,0 +1,8 @@
+{
+  "scope": "post_route_functional_netlist",
+  "atol": 0.001,
+  "rtol": 1e-05,
+  "simulation_log": "/home/erinyer/amd-nightly/20261203-011817-resnet18-impl-5woelclr/post-route-retry-g75_pw2f/simulate_netlist.log",
+  "status": "error",
+  "error": "XSI netlist simulation did not produce outputs. See /home/erinyer/amd-nightly/20261203-011817-resnet18-impl-5woelclr/post-route-retry-g75_pw2f/simulate_netlist.log."
+}

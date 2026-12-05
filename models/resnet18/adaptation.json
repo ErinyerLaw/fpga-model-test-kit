@@ -1,0 +1,22 @@
+{
+  "model": "ResNet18",
+  "input": {
+    "finn_datatype": "INT16",
+    "fractional_bits": 12,
+    "scale": 0.000244140625
+  },
+  "moved_activation_scales": [
+    "MatMul_0",
+    "MatMul_1",
+    "MatMul_3",
+    "MatMul_5",
+    "MatMul_6",
+    "MatMul_8",
+    "MatMul_10",
+    "MatMul_11",
+    "MatMul_13",
+    "MatMul_15",
+    "MatMul_16",
+    "MatMul_18"
+  ]
+}

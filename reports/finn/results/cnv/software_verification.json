@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "model": "CNV",
+  "part": "xcu250-figd2104-2-e",
+  "scope": "folded_onnx_software_execution",
+  "stream_edges": 34,
+  "config": "/mnt/d/ISP Project/full_synth_runs/20261202-014851-cnv-folding-study/folding-2000fps.json",
+  "config_sha256": "c4b35d4f366b647ad6dabd8854ca550f03db176c22379b2b897557459c2e5833",
+  "partition_sha256": "1ba62dd75ee5085b162a26f56ba3d7e6b99710a7f6f98d7f41fd9599f6d357af",
+  "input_sha256": "4431ce3b74b8c3729bacde9f7a4829f8adc140d43e259a9608c824a184bcafdb",
+  "expected_sha256": "8adf1f865632076ccb2f3385cfd4fd7f4248d2947030a2f372f0c77ec460d998",
+  "values": 10,
+  "max_abs_error": 0.0,
+  "atol": 0.001,
+  "rtol": 1e-05
+}

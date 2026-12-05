@@ -1,0 +1,280 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date             : Thu Dec  3 18:55:40 2026
+| Host             : Raven running 64-bit Ubuntu 24.04.5 LTS
+| Command          : report_power -file reports/power_synth.rpt
+| Design           : BlockSequence
+| Device           : xcu250-figd2104-2-e
+| Design State     : synthesized
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 17.708       |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 14.431       |
+| Device Static (W)        | 3.276        |
+| Effective TJA (C/W)      | 0.5          |
+| Max Ambient (C)          | 90.8         |
+| Junction Temperature (C) | 34.2         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.924 |        3 |       --- |             --- |
+| CLB Logic                |     6.809 |  1175570 |       --- |             --- |
+|   LUT as Logic           |     6.070 |   597007 |   1728000 |           34.55 |
+|   LUT as Distributed RAM |     0.517 |    72457 |    791040 |            9.16 |
+|   Register               |     0.112 |   332114 |   3456000 |            9.61 |
+|   CARRY8                 |     0.078 |    19270 |    216000 |            8.92 |
+|   LUT as Shift Register  |     0.033 |     4002 |    791040 |            0.51 |
+|   Others                 |     0.000 |    15386 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |    27277 |   1728000 |            1.58 |
+| Signals                  |     5.019 |   931985 |       --- |             --- |
+| Block RAM                |     0.987 |   1008.5 |      2688 |           37.52 |
+| URAM                     |     0.141 |       57 |      1280 |            4.45 |
+| DSPs                     |     0.552 |     1093 |     12288 |            8.89 |
+| Static Power             |     3.276 |          |           |                 |
+| Total                    |    17.708 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint           |       0.850 |    18.487 |      16.918 |      1.569 |       NA    | Unspecified | NA         |
+| Vccint_io        |       0.850 |     0.148 |       0.000 |      0.148 |       NA    | Unspecified | NA         |
+| Vccbram          |       0.850 |     0.089 |       0.060 |      0.029 |       NA    | Unspecified | NA         |
+| Vccaux           |       1.800 |     0.860 |       0.000 |      0.860 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.104 |       0.000 |      0.104 |       NA    | Unspecified | NA         |
+| Vcco33           |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15           |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135          |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12           |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10           |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc           |       1.800 |     0.032 |       0.000 |      0.032 |       NA    | Unspecified | NA         |
+| VMGTAVCC (GTY)   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTAVTT (GTY)   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTVCCAUX (GTY) |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | Low        | Design is synthesized                          | Accuracy of the tool is not optimal until design is fully placed and routed                                |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 0.5                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 0.7                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-----------------+--------+-----------------+
+| Clock           | Domain | Constraint (ns) |
++-----------------+--------+-----------------+
+| accelerator_clk | clk    |            10.0 |
++-----------------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++-------------------------+-----------+
+| Name                    | Power (W) |
++-------------------------+-----------+
+| BlockSequence           |    14.431 |
+|   block_27              |     1.208 |
+|     black_box           |     1.208 |
+|       do_patch_embed_U0 |     1.208 |
+|   block_28              |     0.612 |
+|     black_box           |     0.612 |
+|       do_attn_U0        |     0.612 |
+|   block_29              |     0.484 |
+|     black_box           |     0.484 |
+|       do_mlp_U0         |     0.484 |
+|   block_30              |     0.615 |
+|     black_box           |     0.615 |
+|       do_attn_U0        |     0.615 |
+|   block_31              |     0.492 |
+|     black_box           |     0.492 |
+|       do_mlp_U0         |     0.492 |
+|   block_32              |     0.590 |
+|     black_box           |     0.590 |
+|       do_attn_U0        |     0.590 |
+|   block_33              |     0.487 |
+|     black_box           |     0.487 |
+|       do_mlp_U0         |     0.487 |
+|   block_34              |     0.601 |
+|     black_box           |     0.601 |
+|       do_attn_U0        |     0.601 |
+|   block_35              |     0.490 |
+|     black_box           |     0.490 |
+|       do_mlp_U0         |     0.490 |
+|   block_36              |     0.616 |
+|     black_box           |     0.616 |
+|       do_attn_U0        |     0.616 |
+|   block_37              |     0.489 |
+|     black_box           |     0.489 |
+|       do_mlp_U0         |     0.489 |
+|   block_38              |     0.616 |
+|     black_box           |     0.616 |
+|       do_attn_U0        |     0.616 |
+|   block_39              |     0.482 |
+|     black_box           |     0.482 |
+|       do_mlp_U0         |     0.482 |
+|   block_40              |     0.625 |
+|     black_box           |     0.625 |
+|       do_attn_U0        |     0.625 |
+|   block_41              |     0.485 |
+|     black_box           |     0.485 |
+|       do_mlp_U0         |     0.485 |
+|   block_42              |     0.614 |
+|     black_box           |     0.614 |
+|       do_attn_U0        |     0.614 |
+|   block_43              |     0.488 |
+|     black_box           |     0.488 |
+|       do_mlp_U0         |     0.488 |
+|   block_44              |     0.616 |
+|     black_box           |     0.616 |
+|       do_attn_U0        |     0.616 |
+|   block_45              |     0.536 |
+|     black_box           |     0.536 |
+|       do_mlp_U0         |     0.536 |
+|   block_46              |     0.623 |
+|     black_box           |     0.623 |
+|       do_attn_U0        |     0.623 |
+|   block_47              |     0.489 |
+|     black_box           |     0.489 |
+|       do_mlp_U0         |     0.489 |
+|   block_48              |     0.625 |
+|     black_box           |     0.625 |
+|       do_attn_U0        |     0.625 |
+|   block_49              |     0.544 |
+|     black_box           |     0.544 |
+|       do_mlp_U0         |     0.544 |
+|   block_50              |     0.615 |
+|     black_box           |     0.615 |
+|       do_attn_U0        |     0.615 |
+|   block_51              |     0.288 |
+|     black_box           |     0.288 |
+|       do_mlp_U0         |     0.288 |
+|   block_52              |     0.041 |
+|     black_box           |     0.040 |
+|       do_head_U0        |     0.040 |
+|   fifo_25               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_26               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_27               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_28               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_29               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_30               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_31               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_32               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_33               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_34               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_35               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_36               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_37               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_38               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_39               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_40               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_41               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_42               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_43               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_44               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_45               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_46               |     0.002 |
+|     fifo_25             |     0.002 |
+|   fifo_47               |     0.001 |
+|     fifo_25             |     0.001 |
+|   fifo_48               |     0.002 |
+|     fifo_25             |     0.002 |
++-------------------------+-----------+
+
+
