@@ -17,12 +17,12 @@ import venv
 from zipfile import BadZipFile
 
 from test_datasets import cifar_input, coco_input, file_hash
+from test_metrics import ACCURACY_METRICS, dataset_table
 
 
 ROOT = Path(__file__).resolve().parent
 FINN_MODELS = ("cnv", "resnet18", "yolov8n")
 MODELS = (*FINN_MODELS, "deit-tiny")
-METRICS = ("top1", "top5", "mAP50", "mAP50_95")
 
 
 @dataclass(frozen=True)
@@ -100,7 +100,7 @@ def dataset_options(args, runners):
     return options, errors, identities
 
 
-def test_cases(args, runners, datasets, errors):
+def test_cases(args, runners, xsim_runners, datasets, errors):
     cases = []
 
     def dataset_case(model, variant, label, dataset, adapter=None, requires=""):
@@ -110,6 +110,8 @@ def test_cases(args, runners, datasets, errors):
         options += ["--progress-every", str(min(args.limit or 10, 10))]
         if adapter:
             options += ["--runner", adapter]
+            if model in xsim_runners:
+                options += ["--backend", "xsim"]
         return Case(f"{model}-{label}", "evaluate.py", options, errors.get(dataset, ""), requires)
 
     for model in FINN_MODELS:
@@ -134,9 +136,9 @@ def test_cases(args, runners, datasets, errors):
     return cases
 
 
-def write_json(path, content):
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(content, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+def write_text(path, content):
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
     temporary.replace(path)
 
 
@@ -162,8 +164,7 @@ def run_case(case, python, output, env):
     if json_file.is_file():
         result["file"] = json_file.name
         measurement = json.loads(json_file.read_text(encoding="utf-8"))
-        keys = (*METRICS, "images", "split_scope", "runner_fps", "matches", "values", "max_abs_error")
-        result["metrics"] = {key: measurement[key] for key in keys if key in measurement}
+        result["metrics"] = measurement
     if not returncode and json_file.is_file():
         result["status"] = "passed"
     else:
@@ -188,10 +189,12 @@ def write_summary(output, report):
             after = candidate["metrics"]
             if (before["images"], before["split_scope"]) != (after["images"], after["split_scope"]):
                 continue
-            delta = {metric: round((after[metric] - before[metric]) * 100, 4) for metric in METRICS
+            delta = {metric: round((after[metric] - before[metric]) * 100, 4) for metric in ACCURACY_METRICS
                      if metric in before and metric in after and min(before[metric], after[metric]) >= 0}
-            report["comparisons"].setdefault(model, {})[f"{variant}_minus_original_pp"] = delta
-    write_json(output / "summary.json", report)
+            if delta:
+                report["comparisons"].setdefault(model, {})[f"{variant}_minus_original_pp"] = delta
+    write_text(output / "summary.json", json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    write_text(output / "summary.md", dataset_table(report))
 
 
 def main():
@@ -202,12 +205,15 @@ def main():
     parser.add_argument("--limit", type=int, help="Number of images per dataset in a smoke run")
     parser.add_argument("--software-only", action="store_true", help="Run the three available CPU baselines and adaptations")
     parser.add_argument("--runner", action="append", type=configured_adapter, default=[], metavar="MODEL=MODULE:CALLABLE")
+    parser.add_argument("--xsim-runner", action="append", type=configured_adapter, default=[],
+                        metavar="MODEL=MODULE:CALLABLE", help="Use a Vivado XSIM adapter for a model")
     parser.add_argument("--use-current-env", action="store_true", help="Use an already configured Python environment")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
-    runners = dict(args.runner)
-    if len(runners) != len(args.runner) or (runners and args.software_only):
+    runners = dict(args.runner + args.xsim_runner)
+    xsim_runners = dict(args.xsim_runner)
+    if len(runners) != len(args.runner) + len(args.xsim_runner) or (runners and args.software_only):
         parser.error("Provide one adapter per model, and omit --software-only when using adapters")
     if not args.use_current_env and sys.version_info[:2] != (3, 10):
         parser.error("Use Python 3.10 for the pinned environment, or --use-current-env with installed requirements")
@@ -215,14 +221,14 @@ def main():
     output = (args.output or ROOT / "test-results" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")).resolve()
     output.mkdir(parents=True, exist_ok=True)
     print(f"Results: {output}", flush=True)
-    package_files = ["run_tests.py", "test_datasets.py", "evaluate.py", "verify_reference.py",
+    package_files = ["run_tests.py", "test_datasets.py", "test_metrics.py", "evaluate.py", "verify_reference.py",
                      "requirements.txt", "SHA256SUMS", "models", "runtime", "tools"]
     settings = {
         "commit": subprocess.check_output(
             ["git", "log", "-1", "--format=%H", "--", *package_files], cwd=ROOT, text=True,
         ).strip(),
         "datasets": str(args.datasets.resolve()), "limit": args.limit, "software_only": args.software_only,
-        "runners": runners,
+        "runners": runners, "xsim_models": sorted(xsim_runners),
     }
     summary = output / "summary.json"
     report = json.loads(summary.read_text(encoding="utf-8")) if summary.is_file() else {
@@ -247,7 +253,7 @@ def main():
     report.pop("setup_error", None)
     report["data"] = {**report.get("data", {}), **identities}
     report["python"] = subprocess.check_output([python, "--version"], text=True).strip()
-    cases = test_cases(args, runners, datasets, errors)
+    cases = test_cases(args, runners, xsim_runners, datasets, errors)
     results = report["tests"]
     env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):

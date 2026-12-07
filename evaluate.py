@@ -4,12 +4,16 @@
 import argparse
 import importlib
 import json
+from math import isclose, isfinite
+from operator import index
 import os
 import sys
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
+
+from test_metrics import InferenceResult
 
 
 ROOT = Path(__file__).resolve().parent
@@ -113,35 +117,86 @@ def imagenet_batches(manifest, limit):
         raise ValueError("Use all 50,000 ImageNet validation samples, or set --limit for a smoke run")
 
 
-def measured_inference(runner, sample, model):
+def measured_inference(runner, sample, model, timings=None):
     input_shape, output_shape = SHAPES[model]
     if sample.shape != input_shape:
         raise ValueError(f"Input has shape {sample.shape}, expected {input_shape}")
     start = perf_counter()
-    output = np.asarray(runner(sample))
+    result = runner(sample)
+    if not isinstance(result, InferenceResult):
+        result = InferenceResult(result)
+    output = np.asarray(result.output)
     duration = perf_counter() - start
     if output.shape != output_shape or not np.isfinite(output).all():
         raise ValueError(f"Invalid output {output.shape}, expected finite {output_shape}")
+    if timings is not None:
+        timings.record(duration, result)
     return output, duration
 
 
-def classify(samples, runner, model, progress_every=0):
-    count, top1, top5, seconds = 0, 0, 0, 0.0
+class InferenceTimings:
+    def __init__(self):
+        self.seconds = []
+        self.latencies = []
+        self.intervals = []
+        self.clock_mhz = None
+
+    def record(self, elapsed, result):
+        self.seconds.append(elapsed)
+        for value, samples in ((result.latency_cycles, self.latencies),
+                               (result.frame_interval_cycles, self.intervals)):
+            if value is not None:
+                if isinstance(value, (bool, np.bool_)):
+                    raise ValueError("Adapter cycle counts must be positive integers")
+                cycles = index(value)
+                if cycles < 1:
+                    raise ValueError("Adapter cycle counts must be positive integers")
+                samples.append(cycles)
+        if result.clock_mhz is not None:
+            clock = float(result.clock_mhz)
+            if not isfinite(clock) or clock <= 0:
+                raise ValueError("Adapter clock_mhz must be finite and positive")
+            if self.clock_mhz is not None and not isclose(clock, self.clock_mhz):
+                raise ValueError("Adapter clock changed during this evaluation")
+            self.clock_mhz = clock
+
+    def metrics(self, wall_seconds):
+        runner_seconds = sum(self.seconds)
+        count = len(self.seconds)
+        p50, p95 = np.percentile(self.seconds, (50, 95)) * 1000
+        metrics = dict(runner_seconds=runner_seconds, runner_fps=count / runner_seconds,
+                       wall_seconds=wall_seconds, wall_fps=count / wall_seconds,
+                       latency_mean_ms=1000 * runner_seconds / count,
+                       latency_p50_ms=float(p50), latency_p95_ms=float(p95))
+        if self.latencies:
+            metrics.update(latency_cycles_mean=sum(self.latencies) / len(self.latencies),
+                           latency_cycles_samples=len(self.latencies))
+        if self.intervals:
+            metrics.update(frame_interval_cycles_mean=sum(self.intervals) / len(self.intervals),
+                           frame_interval_cycles_samples=len(self.intervals))
+        if self.clock_mhz is not None:
+            metrics["circuit_clock_mhz"] = self.clock_mhz
+            if self.intervals:
+                metrics["estimated_circuit_fps"] = 1e6 * self.clock_mhz / metrics["frame_interval_cycles_mean"]
+        return metrics
+
+
+def classify(samples, runner, model, timings, progress_every=0):
+    count, top1, top5 = 0, 0, 0
     for sample, target in samples:
-        output, elapsed = measured_inference(runner, sample, model)
+        output, _ = measured_inference(runner, sample, model, timings)
         ranking = np.argsort(-output[0].astype(np.float64), kind="stable")[:5]
         count += 1
         top1 += int(ranking[0] == target)
         top5 += int(target in ranking)
-        seconds += elapsed
         if progress_every and count % progress_every == 0:
             print(f"Progress: {count} images", flush=True, file=sys.stderr)
     if count == 0:
         raise ValueError("No inputs were evaluated")
-    return dict(images=count, top1=top1 / count, top5=top5 / count, runner_seconds=seconds)
+    return dict(images=count, top1=top1 / count, top5=top5 / count)
 
 
-def coco_eval(dataset, annotations, limit, runner, conf, iou, progress_every=0):
+def coco_eval(dataset, annotations, limit, runner, conf, iou, timings, progress_every=0):
     import cv2
     from PIL import Image
     from pycocotools.coco import COCO
@@ -155,7 +210,6 @@ def coco_eval(dataset, annotations, limit, runner, conf, iou, progress_every=0):
     if not ids or (limit is None and len(ids) != 5000):
         raise ValueError("Use all 5000 val2017 images, or set --limit for a smoke run")
     detections = []
-    runner_seconds = 0.0
     for image_number, info in enumerate(gt.loadImgs(ids), 1):
         with Image.open(dataset / info["file_name"]) as image:
             rgb = np.asarray(image.convert("RGB"))
@@ -168,8 +222,7 @@ def coco_eval(dataset, annotations, limit, runner, conf, iou, progress_every=0):
         canvas = np.full((640, 640, 3), 114, dtype=np.uint8)
         canvas[top:top + scaled_h, left:left + scaled_w] = cv2.resize(rgb, (scaled_w, scaled_h))
         sample = canvas.transpose(2, 0, 1)[None].astype(np.float32) / np.float32(255)
-        output, elapsed = measured_inference(runner, sample, "yolov8n")
-        runner_seconds += elapsed
+        output, _ = measured_inference(runner, sample, "yolov8n", timings)
         output = output[0].T
         valid_boxes = (output[:, 2] > 0) & (output[:, 3] > 0)
         positions, classes = np.where((output[:, 4:] >= conf) & valid_boxes[:, None])
@@ -205,7 +258,7 @@ def coco_eval(dataset, annotations, limit, runner, conf, iou, progress_every=0):
     evaluation.accumulate()
     evaluation.summarize()
     return dict(images=len(ids), mAP50_95=float(evaluation.stats[0]), mAP50=float(evaluation.stats[1]),
-                confidence_threshold=conf, nms_iou=iou, runner_seconds=runner_seconds)
+                confidence_threshold=conf, nms_iou=iou)
 
 
 def main():
@@ -216,6 +269,8 @@ def main():
     parser.add_argument("--annotations", type=Path, help="COCO instances_val2017.json")
     parser.add_argument("--variant", choices=("original", "adapted"), default="original")
     parser.add_argument("--runner", help="Optional installed module:callable taking one Numpy input tensor")
+    parser.add_argument("--backend", choices=("xsim", "external"),
+                        help="Execution environment of the supplied --runner")
     parser.add_argument("--limit", type=int, help="Smoke run only")
     parser.add_argument("--progress-every", type=int, default=0, help="Print a status line every N images")
     parser.add_argument("--conf", type=float, default=0.001)
@@ -232,20 +287,25 @@ def main():
         parser.error("COCO evaluation requires --annotations")
     if args.runner and args.variant != "adapted":
         parser.error("--runner evaluates the adapted model. Set --variant adapted.")
+    if args.backend and not args.runner:
+        parser.error("--backend requires --runner.")
     runner, source = build_runner(args.model, args.variant, args.runner)
+    backend = (args.backend or "external") if args.runner else "cpu"
+    timings = InferenceTimings()
     start = perf_counter()
     if args.model == "yolov8n":
         metrics = coco_eval(args.dataset, args.annotations, args.limit, runner, args.conf, args.iou,
-                            args.progress_every)
+                            timings, args.progress_every)
         metrics["annotations"] = str(args.annotations.resolve())
     else:
         batches = (imagenet_batches(args.dataset, args.limit) if args.model == "deit-tiny"
                    else cifar_batches(args.dataset, args.model, args.variant, args.limit))
-        metrics = classify(batches, runner, args.model, args.progress_every)
-    metrics.update(model=args.model, variant=args.variant, execution=source, dataset=str(args.dataset.resolve()),
+        metrics = classify(batches, runner, args.model, timings, args.progress_every)
+    metrics.update(timings.metrics(perf_counter() - start))
+    metrics.update(model=args.model, variant=args.variant, execution=source, backend=backend,
+                   dataset=str(args.dataset.resolve()),
                    split_scope="smoke" if args.limit is not None else "full",
-                   runner_fps=metrics["images"] / metrics["runner_seconds"],
-                   wall_seconds=perf_counter() - start)
+                   batch_size=1)
     report = json.dumps(metrics, ensure_ascii=False, indent=2, allow_nan=False)
     print(report)
     if args.output:
