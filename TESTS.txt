@@ -1,7 +1,12 @@
 FINN и HG-PIPE — быстрый запуск тестов
 
 Передача
-Скопируй папку u250-test-handoff-20261205 целиком, со скрытой .git.
+На тестовом ПК установи Git LFS и войди в GitHub с доступом к приватному репозиторию.
+  git lfs install
+  git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
+  cd fpga-model-test-kit
+  git lfs pull
+Для переноса без сети скопируй локальную папку комплекта целиком, со скрытой .git.
 Из корня комплекта в Linux проверь файлы командой sha256sum -c SHA256SUMS.
 Модели лежат в models/, трассированные DCP в artifacts/, отчёты в reports/.
 
