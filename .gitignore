@@ -5,3 +5,6 @@ __pycache__/
 /datasets/
 *.lic
 
+/test-results/**/*.log
+/test-results/**/*.tmp
+*.part

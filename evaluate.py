@@ -125,7 +125,7 @@ def measured_inference(runner, sample, model):
     return output, duration
 
 
-def classify(samples, runner, model):
+def classify(samples, runner, model, progress_every=0):
     count, top1, top5, seconds = 0, 0, 0, 0.0
     for sample, target in samples:
         output, elapsed = measured_inference(runner, sample, model)
@@ -134,12 +134,14 @@ def classify(samples, runner, model):
         top1 += int(ranking[0] == target)
         top5 += int(target in ranking)
         seconds += elapsed
+        if progress_every and count % progress_every == 0:
+            print(f"Progress: {count} images", flush=True, file=sys.stderr)
     if count == 0:
         raise ValueError("No inputs were evaluated")
     return dict(images=count, top1=top1 / count, top5=top5 / count, runner_seconds=seconds)
 
 
-def coco_eval(dataset, annotations, limit, runner, conf, iou):
+def coco_eval(dataset, annotations, limit, runner, conf, iou, progress_every=0):
     import cv2
     from PIL import Image
     from pycocotools.coco import COCO
@@ -154,7 +156,7 @@ def coco_eval(dataset, annotations, limit, runner, conf, iou):
         raise ValueError("Use all 5000 val2017 images, or set --limit for a smoke run")
     detections = []
     runner_seconds = 0.0
-    for info in gt.loadImgs(ids):
+    for image_number, info in enumerate(gt.loadImgs(ids), 1):
         with Image.open(dataset / info["file_name"]) as image:
             rgb = np.asarray(image.convert("RGB"))
         h, w = rgb.shape[:2]
@@ -189,6 +191,8 @@ def coco_eval(dataset, annotations, limit, runner, conf, iou):
                                               score=float(scores[pick])))
         image_result.sort(key=lambda result: result["score"], reverse=True)
         detections.extend(image_result[:300])
+        if progress_every and image_number % progress_every == 0:
+            print(f"Progress: {image_number}/{len(ids)} images", flush=True, file=sys.stderr)
     if detections:
         predictions = gt.loadRes(detections)
     else:
@@ -213,12 +217,15 @@ def main():
     parser.add_argument("--variant", choices=("original", "adapted"), default="original")
     parser.add_argument("--runner", help="Optional installed module:callable taking one Numpy input tensor")
     parser.add_argument("--limit", type=int, help="Smoke run only")
+    parser.add_argument("--progress-every", type=int, default=0, help="Print a status line every N images")
     parser.add_argument("--conf", type=float, default=0.001)
     parser.add_argument("--iou", type=float, default=0.7)
     parser.add_argument("--output", type=Path, help="Write metrics as JSON")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
+    if args.progress_every < 0:
+        parser.error("--progress-every must be nonnegative")
     if not 0 < args.conf < 1 or not 0 < args.iou < 1:
         parser.error("Detection thresholds must be strictly between zero and one")
     if args.model == "yolov8n" and args.annotations is None:
@@ -228,12 +235,13 @@ def main():
     runner, source = build_runner(args.model, args.variant, args.runner)
     start = perf_counter()
     if args.model == "yolov8n":
-        metrics = coco_eval(args.dataset, args.annotations, args.limit, runner, args.conf, args.iou)
+        metrics = coco_eval(args.dataset, args.annotations, args.limit, runner, args.conf, args.iou,
+                            args.progress_every)
         metrics["annotations"] = str(args.annotations.resolve())
     else:
         batches = (imagenet_batches(args.dataset, args.limit) if args.model == "deit-tiny"
                    else cifar_batches(args.dataset, args.model, args.variant, args.limit))
-        metrics = classify(batches, runner, args.model)
+        metrics = classify(batches, runner, args.model, args.progress_every)
     metrics.update(model=args.model, variant=args.variant, execution=source, dataset=str(args.dataset.resolve()),
                    split_scope="smoke" if args.limit is not None else "full",
                    runner_fps=metrics["images"] / metrics["runner_seconds"],

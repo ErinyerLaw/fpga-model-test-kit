@@ -1,50 +1,67 @@
-FINN и HG-PIPE — быстрый запуск тестов
+FINN и HG-PIPE — запуск тестов на другом ПК
 
-Передача
-На тестовом ПК установи Git LFS и войди в GitHub с доступом к приватному репозиторию.
-  git lfs install
-  git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
-  cd fpga-model-test-kit
-  git lfs pull
-Для переноса без сети скопируй локальную папку комплекта целиком, со скрытой .git.
-Из корня комплекта в Linux проверь файлы командой sha256sum -c SHA256SUMS.
-Модели лежат в models/, трассированные DCP в artifacts/, отчёты в reports/.
+1. Установи Python 3.10 и Git LFS. Войди в GitHub с доступом к приватному репозиторию.
+   git lfs install
+   git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
+   cd fpga-model-test-kit
 
-Установка в Linux
-  python3.10 -m venv .venv
-  source .venv/bin/activate
-  python -m pip install -r requirements.txt
-  python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+2. Выполни один пробный запуск из корня репозитория.
+   python3.10 run_tests.py --download --software-only --limit 10 --output test-results/smoke
 
-Сравнение на одном датасете
-original — исходная модель. adapted без аппаратного адаптера — граф после
-подготовки к синтезу. Сначала используй --limit 10 для пробного запуска.
-Для оценки по полной выборке убери --limit и сохрани оба результата в JSON.
+   В PowerShell вместо python3.10 используй py -3.10, если установлен Windows Python Launcher.
+   Скрипт проверит файлы Git LFS по SHA-256, создаст .venv, установит зависимости
+   и загрузит нужные данные CIFAR-10 и COCO. Подготавливать Python-пакеты вручную
+   для этого запуска не требуется.
 
-CIFAR-10 test для CNV и ResNet-18, метрики top-1 и top-5
-  python evaluate.py --model cnv --variant original --dataset /data/cifar-10-batches-bin/test_batch.bin --limit 10 --output results/cnv-original.json
-  python evaluate.py --model cnv --variant adapted --dataset /data/cifar-10-batches-bin/test_batch.bin --limit 10 --output results/cnv-adapted.json
-Для ResNet-18 замени cnv на resnet18 в имени модели и выходных файлов.
+   Для полной проверки доступных программных вариантов:
+   python3.10 run_tests.py --download --software-only --output test-results/full
 
-COCO val2017 для YOLOv8n, метрики mAP@0.50 и mAP@0.50:0.95
-  python evaluate.py --model yolov8n --variant original --dataset /data/coco/val2017 --annotations /data/coco/annotations/instances_val2017.json --limit 10 --output results/yolo-original.json
-Повтори с --variant adapted и выходным файлом results/yolo-adapted.json.
+   При повторе той же команды завершённые проверки подхватываются из указанной папки.
+   Полный COCO на CPU может занять много часов. Начни с пробного запуска.
 
-ImageNet val для DeiT-Tiny HG-PIPE, метрики top-1 и top-5
-  python evaluate.py --model deit-tiny --variant adapted --dataset /data/imagenet/hg-inputs.jsonl --runner board_driver:infer --limit 10 --output results/deit.json
-Для запуска нужны квантованные входы HG-PIPE и адаптер board_driver:infer.
-Формат JSONL и входов описан в README.md. Подготовка входов ImageNet ещё нужна.
+3. Проверь test-results/<папка прогона>/summary.json. В отдельных JSON есть
+   метрики и длительность каждой проверки. Опубликуй нужный прогон, например:
+   git add -- test-results/full
+   git commit -m "Add model evaluation results"
+   git push
 
-Проверка результата после синтеза
-• Для симуляции DCP нужен Vivado 2026.1 с лицензией.
-• Для запуска на Alveo U250 нужны Linux, XRT, собранный .xclbin под её
-  оболочку и хост-адаптер. На тестовом ПК Vivado для такого запуска не нужен.
-• Сначала проверь адаптер на контрольном входе.
-  python verify_reference.py --model cnv --runner board_driver:infer
-  Затем добавь --runner board_driver:infer и --variant adapted к evaluate.py.
-• DCP есть для CNV, ResNet-18 и DeiT-Tiny на U250. Образы для платы и адаптеры
-  к ним предстоит собрать. Цель отдельного прогона YOLOv8n — Virtex UltraScale+
-  VU9P (xcvu9p-flga2104-2-i), готового DCP для неё пока нет.
+   Локальные журналы .log и датасеты исключены из git. В режиме --limit
+   результаты помечены как smoke. Сводка показывает разницу метрик adapted
+   и original в процентных пунктах. Для заданного адаптера сводка также сравнивает
+   его результат с original. FPS относится к реально запущенному runner.
 
-Полные датасеты и аппаратная точность ещё не проверены. Подробности и ссылки
-для загрузки датасетов — в README.md.
+Датасеты
+  При --download данные сохраняются в datasets/ и используются при повторе.
+  С готовыми данными укажи --datasets /data и убери --download.
+  Пути внутри каталога данных:
+    cifar-10-batches-bin/test_batch.bin   CNV и ResNet-18, top-1 и top-5
+    coco/val2017                        YOLOv8n, mAP@0.50 и mAP@0.50:0.95
+    coco/annotations/instances_val2017.json
+    imagenet/hg-inputs.jsonl            DeiT-Tiny, top-1 и top-5
+
+Проверка синтезированной схемы и DeiT-Tiny
+  Для проверки схемы подключи адаптер --runner МОДЕЛЬ=модуль:функция и убери
+  --software-only. Функция должна выполнить вычисление на проверяемой схеме
+  и вернуть результат по интерфейсу из README.md. Скрипт сначала проверит
+  контрольный вектор и запустит датасет только после его успешной проверки.
+
+  Пример с установленным адаптером:
+   python3.10 run_tests.py --datasets /data --runner cnv=board_driver:infer --output test-results/board
+
+  Для запуска на Alveo U250 нужны XRT и .xclbin под установленную оболочку.
+  Для симуляции сохранённого DCP нужны Vivado 2026.1 и адаптер симуляции.
+  В комплекте есть DCP для CNV, ResNet-18 и DeiT-Tiny. Аппаратные адаптеры
+  и .xclbin нужно подготовить отдельно. Для DeiT-Tiny также нужны готовые
+  входные тензоры ImageNet и JSONL. Формат указан в README.md. Соответствующего
+  исходного FP32 DeiT-Tiny для сравнения в комплекте нет.
+
+  Без адаптера сценарий помечается blocked. Программный adapted запускает
+  адаптированный граф на CPU. Он позволяет измерить влияние адаптации.
+
+Код завершения
+  0 — все выбранные проверки выполнены
+  1 — ошибка подготовки или теста
+  2 — есть сценарии, заблокированные отсутствием данных или адаптера
+  130 — прогон прервали, готовые результаты сохранены
+
+Раздельные команды, требования к входам и отчёты синтеза приведены в README.md.
