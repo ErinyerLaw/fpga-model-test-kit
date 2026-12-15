@@ -4,25 +4,28 @@
 
 ## Получение комплекта
 
-Установите Git LFS, войдите в GitHub с аккаунтом, у которого есть доступ к репозиторию, и выполните:
+На Linux войдите в GitHub с аккаунтом, у которого есть доступ к репозиторию. Клонируйте комплект без предварительной загрузки Git LFS. Скрипт запуска сам получит нужные файлы.
 
 ```bash
-git lfs install
-git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
 cd fpga-model-test-kit
-git lfs pull
-sha256sum -c SHA256SUMS
 ```
 
 ## Единый запуск тестов
 
-С тестового ПК, после клонирования, запустите пробный прогон:
+Для полной проверки на CIFAR-10 и COCO выполните команду из корня клона.
 
 ```bash
-python3.10 run_tests.py --download --software-only --limit 10 --output test-results/smoke
+bash run_fpga_tests.sh
 ```
 
-Скрипт проверяет контрольные суммы комплекта, настраивает Python, скачивает CIFAR-10 и COCO и выполняет проверки сохранённых векторов и сравнение `original` / `adapted` для CNV, ResNet-18 и YOLOv8n. Для полной выборки уберите `--limit` и укажите новую папку результатов. Если датасеты уже есть, задайте `--datasets /data` и уберите `--download`.
+Скрипт проверяет доступность Python 3.10, Git LFS и Vivado 2017. Недостающие Python и Git LFS устанавливаются в `.fpga-local/` без `sudo`. Пакеты Python устанавливаются в `.venv/`. Комплект проверяется по `SHA256SUMS`, датасеты скачиваются в `datasets/`. Запуск проверяет сохранённые векторы и сравнивает исходную и адаптированную модели на CPU для CNV, ResNet-18 и YOLOv8n.
+
+- `bash run_fpga_tests.sh --check-only` — проверить инструменты без установки.
+- `bash run_fpga_tests.sh --smoke` — пробный прогон на 10 изображениях для каждого варианта.
+- `bash run_fpga_tests.sh --vivado-url 'ССЫЛКА_НА_АРХИВ' --accept-vivado-license` — при отсутствии Vivado 2017 установить его в `.fpga-local/xilinx/` из полного Linux-архива `.tar.gz`. Для CPU-прогона Vivado не требуется.
+
+Сводка и журнал полного запуска сохраняются в `test-results/full/summary.md` и `test-results/full/launcher.log`. Пробный прогон использует `test-results/smoke/`. Для датасетов в другом каталоге можно вызвать `python3.10 run_tests.py --software-only --datasets /data --output test-results/custom` с уже доступным Python 3.10.
 
 В `summary.md` сохраняется таблица для просмотра в GitHub. Для каждой модели и среды в ней есть размер выборки, точность, задержка p50/p95, FPS вызова и FPS прогона, а также изменение точности к исходной модели в процентных пунктах. `summary.json` и JSON каждого теста содержат исходные значения, параметры, длительность и статус проверки. Повтор той же команды с тем же `--output` подхватывает успешно завершённые проверки. Подробные логи остаются локально. [Инструкция для тестового ПК](TESTS.txt)
 

@@ -1,20 +1,23 @@
 FINN и HG-PIPE — запуск тестов на другом ПК
 
-1. Установи Python 3.10 и Git LFS. Войди в GitHub с доступом к приватному репозиторию.
-   git lfs install
-   git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
+1. Войди в GitHub с доступом к приватному репозиторию. В Linux клонируй комплект:
+   GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ErinyerLaw/fpga-model-test-kit.git
    cd fpga-model-test-kit
 
-2. Выполни один пробный запуск из корня репозитория.
-   python3.10 run_tests.py --download --software-only --limit 10 --output test-results/smoke
+2. Проверь инструменты и выполни пробный запуск из корня репозитория.
+   bash run_fpga_tests.sh --check-only
+   bash run_fpga_tests.sh --smoke
 
-   В PowerShell вместо python3.10 используй py -3.10, если установлен Windows Python Launcher.
-   Скрипт проверит файлы Git LFS по SHA-256, создаст .venv, установит зависимости
-   и загрузит нужные данные CIFAR-10 и COCO. Подготавливать Python-пакеты вручную
-   для этого запуска не требуется.
+   Скрипт установит недостающие Python 3.10 и Git LFS в .fpga-local/ без sudo,
+   проверит файлы по SHA-256, создаст .venv и загрузит CIFAR-10 и COCO.
+   Vivado 2017 проверяется отдельно. Установка из архива описана в README.md.
 
-   Для полной проверки доступных программных вариантов:
-   python3.10 run_tests.py --download --software-only --output test-results/full
+   Для полной проверки доступных программных вариантов запусти:
+   bash run_fpga_tests.sh
+
+   На Windows установи Python 3.10 и Git LFS, затем выполни git lfs install
+   и клонируй репозиторий обычной командой git clone. Из корня клона запусти:
+   py -3.10 run_tests.py --download --software-only --output test-results/full
 
    При повторе той же команды завершённые проверки подхватываются из указанной папки.
    Полный COCO на CPU может занять много часов. Начни с пробного запуска.

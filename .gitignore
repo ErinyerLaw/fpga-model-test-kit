@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
+/.fpga-local/
 /results/
 /datasets/
 *.lic
