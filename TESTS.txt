@@ -10,7 +10,10 @@ FINN и HG-PIPE — запуск тестов на другом ПК
 
    Скрипт установит недостающие Python 3.10 и Git LFS в .fpga-local/ без sudo,
    проверит файлы по SHA-256, создаст .venv и загрузит CIFAR-10 и COCO.
-   Vivado 2017 проверяется отдельно. Установка из архива описана в README.md.
+   Для запуска короткой проверки Vivado 2017 и XSIM выполни:
+   bash run_fpga_tests.sh --check-vivado
+   При необходимости библиотека libtinfo5 распакуется в .fpga-local/compat-vivado/.
+   Установка Vivado из архива описана в README.md.
 
    Для полной проверки доступных программных вариантов запусти:
    bash run_fpga_tests.sh

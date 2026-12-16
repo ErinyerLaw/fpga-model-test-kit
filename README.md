@@ -22,10 +22,13 @@ bash run_fpga_tests.sh
 Скрипт проверяет доступность Python 3.10, Git LFS и Vivado 2017. Недостающие Python и Git LFS устанавливаются в `.fpga-local/` без `sudo`. Пакеты Python устанавливаются в `.venv/`. Комплект проверяется по `SHA256SUMS`, датасеты скачиваются в `datasets/`. Запуск проверяет сохранённые векторы и сравнивает исходную и адаптированную модели на CPU для CNV, ResNet-18 и YOLOv8n.
 
 - `bash run_fpga_tests.sh --check-only` — проверить инструменты без установки.
+- `bash run_fpga_tests.sh --check-vivado` — проверить запуск Vivado 2017 и выполнить короткую симуляцию Verilog через `xvlog`, `xelab` и `xsim`. При ошибке загрузки `libtinfo.so.5` скрипт скачивает проверенный по SHA‑256 пакет Ubuntu и распаковывает его в `.fpga-local/compat-vivado/` без `sudo`. Журнал находится в `.fpga-local/vivado-2017-check/xsim.log`.
 - `bash run_fpga_tests.sh --smoke` — пробный прогон на 10 изображениях для каждого варианта.
 - `bash run_fpga_tests.sh --vivado-url 'ССЫЛКА_НА_АРХИВ' --accept-vivado-license` — при отсутствии Vivado 2017 установить его в `.fpga-local/xilinx/` из полного Linux-архива `.tar.gz`. Для CPU-прогона Vivado не требуется.
 
 Сводка и журнал полного запуска сохраняются в `test-results/full/summary.md` и `test-results/full/launcher.log`. Пробный прогон использует `test-results/smoke/`. Для датасетов в другом каталоге можно вызвать `python3.10 run_tests.py --software-only --datasets /data --output test-results/custom` с уже доступным Python 3.10.
+
+Каталог `xilinx-2017/` рядом с клоном и установки из `PATH` проверяются автоматически. Для другого расположения укажите `FPGA_VIVADO_2017_BIN=/путь/к/Vivado/2017.4/bin/vivado bash run_fpga_tests.sh --check-vivado`. Этот режим проверяет симулятор на коротком тестовом модуле. Для поставляемых DCP используется Vivado 2026.1.
 
 В `summary.md` сохраняется таблица для просмотра в GitHub. Для каждой модели и среды в ней есть размер выборки, точность, задержка p50/p95, FPS вызова и FPS прогона, а также изменение точности к исходной модели в процентных пунктах. `summary.json` и JSON каждого теста содержат исходные значения, параметры, длительность и статус проверки. Повтор той же команды с тем же `--output` подхватывает успешно завершённые проверки. Подробные логи остаются локально. [Инструкция для тестового ПК](TESTS.txt)
 
